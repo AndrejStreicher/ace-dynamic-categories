@@ -3,29 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ACE Dynamic Categories — Builder</title>
+<title>ACE Dynamic Categories</title>
 <style>
   :root {
-    --bg: #0f1318;
-    --bg-elev: #161c23;
-    --bg-panel: #1b222b;
-    --bg-hover: #232c37;
-    --bg-active: #273342;
-    --border: #2a3441;
-    --border-strong: #394657;
-    --text: #e4eaf1;
-    --text-muted: #8f9ead;
-    --text-dim: #637385;
-    --accent: #d89b3c;
-    --accent-dim: rgba(216, 155, 60, 0.16);
-    --green: #43b581;
-    --green-dim: rgba(67, 181, 129, 0.16);
-    --red: #e05d5d;
-    --red-dim: rgba(224, 93, 93, 0.16);
-    --blue: #58a6ff;
-    --blue-dim: rgba(88, 166, 255, 0.15);
-    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    --bg: #111317;
+    --bg-subtle: #16191f;
+    --bg-elev: #1b1f27;
+    --bg-hover: rgba(255, 255, 255, 0.045);
+    --bg-active: rgba(255, 255, 255, 0.08);
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --text: #e6ebf2;
+    --text-muted: #909aa8;
+    --text-dim: #5e6877;
+    --accent: #dfa042;
+    --accent-soft: rgba(223, 160, 66, 0.14);
+    --green: #4ec48b;
+    --green-soft: rgba(78, 196, 139, 0.14);
+    --red: #e06464;
+    --red-soft: rgba(224, 100, 100, 0.14);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
     --radius: 6px;
   }
 
@@ -33,81 +31,85 @@
   html, body {
     margin: 0; padding: 0; height: 100%;
     background: var(--bg); color: var(--text);
-    font-family: var(--sans); font-size: 13px; line-height: 1.4;
+    font-family: var(--sans); font-size: 13px; line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
     overflow: hidden;
   }
 
-  /* Scrollbars */
-  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
   ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
-  ::-webkit-scrollbar-thumb:hover { background: #4d5e73; }
+  ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.22); }
 
-  /* Buttons & Inputs */
   button, input, select, textarea {
     font-family: inherit; font-size: inherit; color: var(--text);
   }
+
   button {
-    background: var(--bg-panel); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 5px 10px; cursor: pointer;
-    display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
-    transition: background 0.12s, border-color 0.12s;
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 5px 11px;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+    transition: background 0.12s, border-color 0.12s, color 0.12s;
   }
-  button:hover:not(:disabled) { background: var(--bg-hover); border-color: var(--border-strong); }
-  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  button:hover:not(:disabled) { background: var(--bg-hover); border-color: rgba(255, 255, 255, 0.24); }
+  button:disabled { opacity: 0.35; cursor: not-allowed; }
   button.primary {
-    background: var(--accent); color: #11151a; border-color: var(--accent); font-weight: 600;
+    background: var(--accent); color: #121418; border-color: var(--accent); font-weight: 600;
   }
-  button.primary:hover:not(:disabled) { background: #e6ab4c; border-color: #e6ab4c; }
-  button.success {
-    background: var(--green-dim); color: var(--green); border-color: rgba(67, 181, 129, 0.4);
+  button.primary:hover:not(:disabled) { background: #e8ad55; border-color: #e8ad55; }
+  button.quiet { border-color: transparent; color: var(--text-muted); padding: 4px 8px; }
+  button.quiet:hover:not(:disabled) { color: var(--text); background: var(--bg-hover); border-color: transparent; }
+  button.danger-text { border-color: transparent; color: var(--text-muted); }
+  button.danger-text:hover:not(:disabled) { color: var(--red); background: var(--red-soft); border-color: transparent; }
+  button.sm { padding: 4px 8px; font-size: 12px; }
+  button.xs { padding: 2px 7px; font-size: 11.5px; }
+  button.icon-btn {
+    border-color: transparent; padding: 3px 5px; color: var(--text-muted);
+    min-width: 24px; height: 24px; justify-content: center;
   }
-  button.success:hover:not(:disabled) { background: rgba(67, 181, 129, 0.25); }
-  button.danger {
-    background: var(--red-dim); color: var(--red); border-color: rgba(224, 93, 93, 0.35);
-  }
-  button.danger:hover:not(:disabled) { background: rgba(224, 93, 93, 0.26); }
-  button.ghost { background: transparent; border-color: transparent; padding: 3px 6px; }
-  button.ghost:hover:not(:disabled) { background: var(--bg-hover); border-color: var(--border); }
-  button.sm { padding: 3px 7px; font-size: 12px; }
-  button.xs { padding: 2px 6px; font-size: 11px; }
+  button.icon-btn:hover:not(:disabled) { color: var(--text); background: var(--bg-hover); }
 
   input[type="text"], input[type="search"], select, textarea {
-    background: var(--bg); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 5px 8px; outline: none;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 6px 9px;
+    outline: none;
+    transition: border-color 0.12s;
   }
   input[type="text"]:focus, input[type="search"]:focus, select:focus, textarea:focus {
-    border-color: var(--accent);
+    border-color: var(--border-strong);
   }
-  textarea { resize: vertical; font-family: var(--mono); font-size: 12px; }
-  input[type="checkbox"] { accent-color: var(--accent); cursor: pointer; }
+  input::placeholder, textarea::placeholder { color: var(--text-dim); }
+  textarea { resize: vertical; font-family: var(--mono); font-size: 12px; line-height: 1.5; }
+  input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); cursor: pointer; }
 
-  /* Layout */
+  /* App Shell */
   .app { display: flex; flex-direction: column; height: 100vh; }
 
   .topbar {
-    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-    padding: 8px 14px; background: var(--bg-elev); border-bottom: 1px solid var(--border);
+    height: 48px;
+    display: flex; align-items: center; gap: 12px;
+    padding: 0 16px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
     flex-shrink: 0;
   }
-  .brand { display: flex; align-items: baseline; gap: 8px; margin-right: auto; }
-  .brand h1 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.01em; }
-  .brand .ver { font-size: 11px; font-family: var(--mono); color: var(--accent); }
-  .dataset-pill {
-    font-size: 12px; color: var(--text-muted); padding: 3px 9px;
-    background: var(--bg); border: 1px solid var(--border); border-radius: 99px;
-    display: inline-flex; align-items: center; gap: 6px;
-  }
-  .dataset-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-dim); }
-  .dataset-pill.loaded .dot { background: var(--green); }
-  .topbar-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: baseline; gap: 10px; margin-right: auto; }
+  .brand h1 { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+  .dataset-stat { font-size: 12px; color: var(--text-dim); }
+  .topbar-actions { display: flex; align-items: center; gap: 6px; }
 
   .workspace {
-    display: grid; grid-template-columns: 265px minmax(360px, 1fr) 440px;
+    display: grid;
+    grid-template-columns: 240px minmax(360px, 1fr) 400px;
     flex: 1; min-height: 0; overflow: hidden;
   }
-  @media (max-width: 1120px) {
-    .workspace { grid-template-columns: 225px minmax(300px, 1fr) 380px; }
+  @media (max-width: 1080px) {
+    .workspace { grid-template-columns: 210px minmax(300px, 1fr) 350px; }
   }
 
   .pane {
@@ -115,285 +117,314 @@
     border-right: 1px solid var(--border);
   }
   .pane:last-child { border-right: none; }
-  .pane-header {
+  .pane-head {
+    height: 42px;
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 9px 12px; background: var(--bg-elev); border-bottom: 1px solid var(--border);
+    padding: 0 14px;
+    border-bottom: 1px solid var(--border);
     flex-shrink: 0;
   }
-  .pane-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
-  .pane-body { flex: 1; min-height: 0; overflow-y: auto; padding: 10px; }
+  .pane-title { font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
+  .pane-body { flex: 1; min-height: 0; overflow-y: auto; }
 
   /* Left Pane: Categories */
-  .cat-list { display: flex; flex-direction: column; gap: 6px; }
-  .cat-card {
-    background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 8px 9px; cursor: pointer; transition: border-color 0.12s, background 0.12s;
+  .cat-list { padding: 8px; display: flex; flex-direction: column; gap: 2px; }
+  .cat-row {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 10px; border-radius: var(--radius);
+    cursor: pointer; transition: background 0.1s;
   }
-  .cat-card:hover { background: var(--bg-hover); }
-  .cat-card.selected { border-color: var(--accent); background: var(--bg-active); }
-  .cat-card.disabled { opacity: 0.55; }
-  .cat-card-top { display: flex; align-items: center; gap: 6px; }
-  .cat-status { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--green); }
-  .cat-card.disabled .cat-status { background: var(--text-dim); }
-  .cat-name { font-weight: 600; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .cat-actions { display: flex; gap: 2px; opacity: 0.7; }
-  .cat-card:hover .cat-actions { opacity: 1; }
-  .cat-meta {
-    display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; font-size: 11px; color: var(--text-muted);
+  .cat-row:hover { background: var(--bg-hover); }
+  .cat-row.selected { background: var(--bg-active); }
+  .cat-row.disabled { opacity: 0.48; }
+  .cat-row-main { flex: 1; min-width: 0; }
+  .cat-row-name {
+    font-weight: 500; color: var(--text);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
-  .tag {
-    display: inline-flex; align-items: center; gap: 3px;
-    padding: 1px 6px; border-radius: 4px; font-size: 11px;
-    background: var(--bg); border: 1px solid var(--border); color: var(--text-muted);
-    max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  .cat-row.selected .cat-row-name { color: var(--accent); }
+  .cat-row-sub {
+    font-size: 11.5px; color: var(--text-dim); margin-top: 1px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
-  .tag.role { background: var(--blue-dim); border-color: rgba(88, 166, 255, 0.3); color: #9ecbff; }
-  .tag.exrole { background: var(--red-dim); border-color: rgba(224, 93, 93, 0.3); color: #f3a1a1; }
-  .tag.misc { background: var(--green-dim); border-color: rgba(67, 181, 129, 0.35); color: #7ce0b0; }
-  .tag.accent { background: var(--accent-dim); border-color: rgba(216, 155, 60, 0.35); color: #f2c57c; }
-  .tag.mono { font-family: var(--mono); }
+  .cat-row-count {
+    font-family: var(--mono); font-size: 11.5px; color: var(--text-dim); flex-shrink: 0;
+  }
+  .cat-row-actions { display: none; align-items: center; gap: 1px; flex-shrink: 0; }
+  .cat-row:hover .cat-row-actions, .cat-row.selected .cat-row-actions { display: flex; }
+  .cat-row:hover .cat-row-count, .cat-row.selected .cat-row-count { display: none; }
 
-  .slot-meter {
-    padding: 9px 12px; background: var(--bg-elev); border-top: 1px solid var(--border);
-    font-size: 12px; flex-shrink: 0;
+  .pane-foot {
+    height: 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 14px;
+    border-top: 1px solid var(--border);
+    font-size: 12px; color: var(--text-dim);
+    flex-shrink: 0;
   }
-  .slot-bar-track { height: 5px; background: var(--bg); border-radius: 3px; margin-top: 5px; overflow: hidden; }
-  .slot-bar-fill { height: 100%; background: var(--green); transition: width 0.2s; }
-  .slot-bar-fill.warn { background: var(--accent); }
-  .slot-bar-fill.over { background: var(--red); }
+  .slot-val { font-family: var(--mono); color: var(--text-muted); }
+  .slot-val.warn { color: var(--accent); }
+  .slot-val.over { color: var(--red); }
 
   /* Center Pane: Item Browser */
-  .browser-controls {
-    padding: 9px 12px; background: var(--bg-elev); border-bottom: 1px solid var(--border);
-    display: flex; flex-direction: column; gap: 7px; flex-shrink: 0;
+  .browser-bar {
+    padding: 6px 14px;
+    min-height: 42px;
+    border-bottom: 1px solid var(--border);
+    display: flex; flex-direction: column; justify-content: center; gap: 6px;
+    flex-shrink: 0;
   }
-  .filter-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-  .filter-row .search-wrap { flex: 1 1 200px; position: relative; display: flex; }
-  .filter-row .search-wrap input { width: 100%; padding-right: 26px; }
+  .bar-row { display: flex; align-items: center; gap: 6px; }
+  .bar-row input[type="search"], .bar-row select { padding: 4px 8px; height: 28px; }
+  .bar-row button { height: 28px; }
+  .search-wrap { flex: 1; position: relative; display: flex; }
+  .search-wrap input { width: 100%; padding-right: 26px; }
   .search-clear {
     position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
-    background: transparent; border: none; color: var(--text-muted); padding: 2px 5px;
+    border: none; background: transparent; color: var(--text-dim); padding: 2px 5px;
   }
-  .filter-row select { max-width: 210px; }
-  .browser-summary {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-    font-size: 12px; color: var(--text-muted);
+  .search-clear:hover { color: var(--text); background: transparent; }
+  .bar-row select { max-width: 180px; }
+
+  .more-filters {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    padding-top: 4px;
   }
+  .more-filters select { font-size: 12px; padding: 4px 8px; max-width: 165px; }
+  .filter-toggle.active { color: var(--accent); border-color: rgba(223, 160, 66, 0.4); background: var(--accent-soft); }
+
   .batch-bar {
-    display: flex; align-items: center; gap: 6px; padding: 6px 12px;
-    background: var(--accent-dim); border-bottom: 1px solid rgba(216, 155, 60, 0.35);
-    font-size: 12px; flex-shrink: 0;
-  }
-  .batch-bar.hidden { display: none; }
-
-  .group-block {
-    border: 1px solid var(--border); border-radius: var(--radius);
-    background: var(--bg-panel); margin-bottom: 8px; overflow: hidden;
-  }
-  .group-header {
-    display: flex; align-items: center; gap: 8px; padding: 7px 10px;
-    background: var(--bg-elev); cursor: pointer; user-select: none;
-  }
-  .group-header:hover { background: var(--bg-hover); }
-  .group-chevron { font-size: 10px; width: 12px; color: var(--text-muted); text-align: center; }
-  .group-title { font-weight: 600; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .group-count { font-family: var(--mono); font-size: 11px; color: var(--text-muted); }
-  .group-items { border-top: 1px solid var(--border); }
-
-  .item-row {
-    display: flex; align-items: center; gap: 7px; padding: 5px 9px;
-    border-bottom: 1px solid rgba(42, 52, 65, 0.55);
-  }
-  .item-row:last-child { border-bottom: none; }
-  .item-row:hover { background: var(--bg-hover); }
-  .item-row.in-cat { background: rgba(67, 181, 129, 0.08); }
-  .item-row.in-ex { background: rgba(224, 93, 93, 0.08); }
-  .item-main { flex: 1; min-width: 0; }
-  .item-title-line { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
-  .item-name { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 320px; }
-  .item-cls {
-    font-family: var(--mono); font-size: 11.5px; color: var(--text-muted);
-    cursor: pointer; padding: 0 3px; border-radius: 3px;
-  }
-  .item-cls:hover { background: var(--bg); color: var(--text); }
-  .item-sub { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
-  .item-btns { display: flex; gap: 4px; flex-shrink: 0; }
-  .btn-toggle {
-    min-width: 26px; height: 24px; padding: 0 6px; justify-content: center;
-    font-size: 12px; font-weight: 600;
-  }
-  .btn-toggle.active-add { background: var(--green-dim); border-color: var(--green); color: var(--green); }
-  .btn-toggle.active-ex { background: var(--red-dim); border-color: var(--red); color: var(--red); }
-
-  .show-more-row {
-    padding: 7px 10px; text-align: center; background: var(--bg-elev);
-    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px 14px;
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    flex-shrink: 0;
   }
 
-  /* Right Pane: Tabs + Editor + Output */
-  .tabs { display: flex; gap: 2px; }
-  .tab-btn {
-    background: transparent; border: 1px solid transparent; border-radius: var(--radius);
-    padding: 4px 10px; font-size: 12px; font-weight: 600; color: var(--text-muted);
-  }
-  .tab-btn.active { background: var(--bg-active); border-color: var(--border-strong); color: var(--text); }
-
-  .form-grid { display: flex; flex-direction: column; gap: 11px; }
-  .field { display: flex; flex-direction: column; gap: 4px; }
-  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .field label {
-    font-size: 11.5px; font-weight: 600; color: var(--text-muted);
-    display: flex; align-items: center; justify-content: space-between; gap: 6px;
-  }
-  .field .hint { font-size: 11px; color: var(--text-dim); font-weight: 400; }
-  .check-field {
-    display: flex; align-items: center; gap: 7px; padding: 6px 8px;
-    background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius);
+  .group-section { border-bottom: 1px solid var(--border); }
+  .group-section:last-child { border-bottom: none; }
+  .group-head {
+    position: sticky; top: 0; z-index: 2;
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 14px;
+    background: var(--bg-subtle);
     cursor: pointer; user-select: none;
   }
-  .check-field span { flex: 1; }
+  .group-head:hover { background: var(--bg-elev); }
+  .group-chev { font-size: 9px; width: 10px; color: var(--text-dim); }
+  .group-name { font-size: 12px; font-weight: 600; color: var(--text-muted); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .group-count { font-family: var(--mono); font-size: 11.5px; color: var(--text-dim); }
+  .group-head .group-actions { opacity: 0; display: flex; gap: 4px; transition: opacity 0.1s; }
+  .group-head:hover .group-actions { opacity: 1; }
+
+  .item-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 6px 14px;
+    transition: background 0.08s;
+  }
+  .item-row:hover { background: var(--bg-hover); }
+  .item-row.in-cat { background: rgba(78, 196, 139, 0.06); }
+  .item-row.in-ex { background: rgba(224, 100, 100, 0.06); }
+
+  .item-check { opacity: 0.25; flex-shrink: 0; transition: opacity 0.1s; }
+  .item-row:hover .item-check, .item-check:checked { opacity: 1; }
+
+  .item-text {
+    flex: 1; min-width: 0;
+    display: flex; align-items: baseline; gap: 8px;
+    overflow: hidden;
+  }
+  .item-name {
+    color: var(--text); font-weight: 450;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    flex-shrink: 1;
+  }
+  .item-cls {
+    font-family: var(--mono); font-size: 11.5px; color: var(--text-dim);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    cursor: pointer; flex-shrink: 2;
+  }
+  .item-cls:hover { color: var(--text-muted); }
+
+  .item-meta {
+    font-size: 11px; color: var(--text-dim); white-space: nowrap; flex-shrink: 0;
+  }
+  .item-meta.misc { color: var(--green); }
+
+  .item-controls { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+  .item-act {
+    width: 24px; height: 24px; padding: 0; justify-content: center;
+    border-color: transparent; color: var(--text-dim); font-size: 13px;
+  }
+  .item-row:hover .item-act { color: var(--text-muted); }
+  .item-act:hover:not(:disabled) { background: var(--bg-active); color: var(--text); border-color: transparent; }
+  .item-act.on-add { color: var(--green); background: var(--green-soft); }
+  .item-act.on-ex { color: var(--red); background: var(--red-soft); }
+  .item-act.ex-btn { opacity: 0; }
+  .item-row:hover .item-act.ex-btn, .item-act.ex-btn.on-ex { opacity: 1; }
+
+  .more-row {
+    padding: 8px 14px; display: flex; justify-content: center; gap: 8px;
+  }
+
+  /* Right Pane: Editor & Output */
+  .tabs { display: flex; gap: 14px; height: 100%; align-items: center; }
+  .tab-btn {
+    border: none; border-radius: 0; padding: 0; height: 100%;
+    font-size: 12.5px; font-weight: 500; color: var(--text-muted);
+    border-bottom: 2px solid transparent;
+  }
+  .tab-btn:hover { background: transparent; color: var(--text); border-color: transparent; }
+  .tab-btn.active { color: var(--text); border-bottom-color: var(--accent); }
+
+  .editor-wrap { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .field > label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
 
   .chip-box {
-    display: flex; flex-wrap: wrap; gap: 4px; padding: 5px 6px;
-    background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
-    min-height: 32px; align-items: center;
+    display: flex; flex-wrap: wrap; gap: 5px; align-items: center;
+    padding: 4px 7px; min-height: 32px;
+    background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius);
   }
-  .chip-box:focus-within { border-color: var(--accent); }
+  .chip-box:focus-within { border-color: var(--border-strong); }
   .chip-box input {
-    border: none; background: transparent; padding: 2px 4px; flex: 1; min-width: 90px;
+    border: none; background: transparent; padding: 2px 3px; flex: 1; min-width: 80px;
   }
   .chip {
-    display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px;
-    border-radius: 4px; font-size: 11.5px; background: var(--bg-panel); border: 1px solid var(--border-strong);
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 1px 6px; border-radius: 4px; font-size: 12px;
+    background: var(--bg-active); color: var(--text);
   }
-  .chip.role { background: var(--blue-dim); border-color: rgba(88, 166, 255, 0.35); color: #a7d1ff; }
-  .chip.exrole { background: var(--red-dim); border-color: rgba(224, 93, 93, 0.35); color: #f3a1a1; }
-  .chip.btn-chip { background: var(--accent-dim); border-color: rgba(216, 155, 60, 0.4); color: #f3cb89; }
+  .chip.ex { background: var(--red-soft); color: #f1a3a3; }
   .chip button {
-    border: none; background: transparent; padding: 0 2px; color: inherit; opacity: 0.7; font-size: 13px; line-height: 1;
+    border: none; background: transparent; padding: 0 1px; color: inherit; opacity: 0.65;
   }
   .chip button:hover { opacity: 1; background: transparent; }
 
-  .quick-picks { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+  .check-line {
+    display: flex; align-items: center; gap: 8px;
+    cursor: pointer; user-select: none; color: var(--text-muted); font-size: 12.5px;
+  }
+  .check-line:hover { color: var(--text); }
+
+  .btn-picks { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
   .pick-btn {
-    padding: 2px 7px; font-size: 11px; border-radius: 99px;
-    background: var(--bg-panel); border: 1px dashed var(--border-strong); color: var(--text-muted);
+    padding: 2px 8px; font-size: 11.5px; color: var(--text-muted);
+    border-color: var(--border); background: transparent;
   }
-  .pick-btn:hover { color: var(--text); border-style: solid; border-color: var(--accent); }
-  .pick-btn.selected { background: var(--accent-dim); border-style: solid; border-color: var(--accent); color: #f3cb89; }
+  .pick-btn.selected { color: var(--accent); border-color: rgba(223, 160, 66, 0.45); background: var(--accent-soft); }
 
-  .assigned-box {
+  .list-section { display: flex; flex-direction: column; gap: 6px; }
+  .list-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .list-head label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+  .list-box {
     border: 1px solid var(--border); border-radius: var(--radius);
-    background: var(--bg); overflow: hidden;
+    background: var(--bg-subtle); overflow: hidden;
   }
-  .assigned-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    padding: 6px 8px; background: var(--bg-panel); border-bottom: 1px solid var(--border);
+  .list-scroll { max-height: 200px; overflow-y: auto; }
+  .list-row {
+    display: flex; align-items: center; gap: 8px;
+    padding: 5px 9px; border-bottom: 1px solid var(--border);
+    font-size: 12px;
   }
-  .assigned-list { max-height: 210px; overflow-y: auto; }
-  .assigned-row {
-    display: flex; align-items: center; gap: 6px; padding: 4px 8px;
-    border-bottom: 1px solid rgba(42, 52, 65, 0.5); font-size: 12px;
-  }
-  .assigned-row:last-child { border-bottom: none; }
-  .assigned-row .cls { font-family: var(--mono); font-size: 11.5px; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .assigned-row .lbl { color: var(--text-muted); font-size: 11px; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .assigned-row.unknown .cls { color: var(--accent); }
+  .list-row:last-child { border-bottom: none; }
+  .list-row .cls { font-family: var(--mono); font-size: 11.5px; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .list-row .lbl { color: var(--text-dim); font-size: 11.5px; max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .list-row.unknown .cls { color: var(--accent); }
+  .list-empty { padding: 12px; text-align: center; color: var(--text-dim); font-size: 12px; }
 
-  .paste-mini {
-    display: flex; gap: 5px; padding: 6px; background: var(--bg-elev); border-top: 1px solid var(--border);
+  .paste-row {
+    display: flex; gap: 6px; padding: 6px;
+    border-top: 1px solid var(--border); background: var(--bg);
   }
-  .paste-mini input { flex: 1; font-family: var(--mono); font-size: 11.5px; padding: 4px 7px; }
+  .paste-row input { flex: 1; border: none; background: transparent; padding: 2px 4px; font-family: var(--mono); font-size: 11.5px; }
 
-  .preview-box {
-    border: 1px solid var(--border); border-radius: var(--radius);
-    background: var(--bg-panel); padding: 8px 10px; font-size: 12px;
+  details.advanced {
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
   }
-  .preview-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 5px; color: var(--text-muted); font-size: 11.5px; }
+  details.advanced > summary {
+    list-style: none; cursor: pointer; user-select: none;
+    font-size: 12px; font-weight: 500; color: var(--text-muted);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  details.advanced > summary::-webkit-details-marker { display: none; }
+  details.advanced > summary:hover { color: var(--text); }
+  details.advanced[open] > summary { margin-bottom: 12px; }
+  .adv-body { display: flex; flex-direction: column; gap: 14px; }
 
-  /* Output Tab */
-  .output-section { display: flex; flex-direction: column; gap: 12px; }
-  .output-card {
-    border: 1px solid var(--border); border-radius: var(--radius);
-    background: var(--bg-panel); overflow: hidden;
+  .resolved-line {
+    font-size: 12px; color: var(--text-dim);
+    padding-top: 10px; border-top: 1px solid var(--border);
   }
-  .output-card-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 7px 10px; background: var(--bg-elev); border-bottom: 1px solid var(--border);
-  }
-  .output-card-head strong { font-size: 12px; }
-  .output-card textarea {
-    width: 100%; border: none; border-radius: 0; padding: 9px 10px;
-    background: var(--bg); color: #d6e4f2; min-height: 92px;
-    white-space: pre; overflow-x: auto;
-  }
-  .output-card textarea.wrap { white-space: pre-wrap; word-break: break-all; }
-  .output-card textarea.tall { min-height: 220px; }
+  .resolved-line strong { color: var(--text-muted); font-weight: 500; }
 
-  .validation-box {
-    padding: 8px 10px; border-radius: var(--radius); font-size: 12px;
-    border: 1px solid var(--border); background: var(--bg-panel);
-  }
-  .validation-box.ok { border-color: rgba(67, 181, 129, 0.45); background: var(--green-dim); color: #a7ebca; }
-  .validation-box.warn { border-color: rgba(216, 155, 60, 0.45); background: var(--accent-dim); color: #f6d191; }
-  .validation-box.err { border-color: rgba(224, 93, 93, 0.5); background: var(--red-dim); color: #f6b0b0; }
-  .validation-box ul { margin: 5px 0 0 18px; padding: 0; }
+  /* Output View */
+  .output-wrap { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+  .output-block { display: flex; flex-direction: column; gap: 6px; }
+  .output-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .output-head label { font-size: 12px; font-weight: 500; color: var(--text-muted); }
+  .output-block textarea { width: 100%; min-height: 90px; white-space: pre; overflow-x: auto; }
+  .output-block textarea.wrap { white-space: pre-wrap; word-break: break-all; }
+  .output-block textarea.tall { min-height: 210px; }
 
-  .empty-state {
-    text-align: center; padding: 36px 20px; color: var(--text-muted);
-    border: 1px dashed var(--border-strong); border-radius: var(--radius);
-    background: var(--bg-panel);
+  .notice {
+    padding: 9px 11px; border-radius: var(--radius); font-size: 12px;
+    border: 1px solid var(--border); color: var(--text-muted);
   }
-  .empty-state h3 { margin: 0 0 8px; color: var(--text); font-size: 15px; }
-  .empty-state p { margin: 0 0 14px; font-size: 12.5px; }
-  .empty-state .btn-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .notice.warn { border-color: rgba(223, 160, 66, 0.35); background: var(--accent-soft); color: #f0c98a; }
+  .notice.err { border-color: rgba(224, 100, 100, 0.4); background: var(--red-soft); color: #f2a8a8; }
+  .notice ul { margin: 4px 0 0 16px; padding: 0; }
+
+  /* Empty State */
+  .empty {
+    max-width: 380px; margin: 56px auto; padding: 0 20px; text-align: center;
+    color: var(--text-muted);
+  }
+  .empty h2 { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: var(--text); }
+  .empty p { margin: 0 0 16px; font-size: 12.5px; line-height: 1.55; }
+  .empty code { font-family: var(--mono); font-size: 11.5px; color: var(--text); }
+  .empty-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
 
   /* Modals */
   .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.68);
-    display: flex; align-items: center; justify-content: center; z-index: 100;
-    padding: 20px;
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65);
+    display: flex; align-items: center; justify-content: center; z-index: 100; padding: 20px;
   }
-  .modal-backdrop.hidden { display: none; }
   .modal {
-    width: 100%; max-width: 680px; max-height: 90vh;
-    background: var(--bg-elev); border: 1px solid var(--border-strong);
+    width: 100%; max-width: 600px; max-height: 88vh;
+    background: var(--bg-subtle); border: 1px solid var(--border-strong);
     border-radius: 8px; display: flex; flex-direction: column; overflow: hidden;
-    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
   }
   .modal-head {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 11px 14px; border-bottom: 1px solid var(--border);
+    padding: 12px 16px; border-bottom: 1px solid var(--border);
   }
-  .modal-head h2 { margin: 0; font-size: 14px; }
-  .modal-body { padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 11px; }
+  .modal-head h2 { margin: 0; font-size: 14px; font-weight: 600; }
+  .modal-body { padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
   .modal-foot {
     display: flex; align-items: center; justify-content: flex-end; gap: 8px;
-    padding: 10px 14px; border-top: 1px solid var(--border); background: var(--bg-panel);
+    padding: 12px 16px; border-top: 1px solid var(--border);
   }
-  .steps-box {
-    background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 10px 12px; font-size: 12px; color: var(--text-muted);
-  }
-  .steps-box ol { margin: 5px 0 0 18px; padding: 0; }
-  .steps-box li { margin-bottom: 4px; }
-  .steps-box code { font-family: var(--mono); color: var(--accent); background: var(--bg-panel); padding: 1px 4px; border-radius: 3px; }
+  .steps { margin: 0; padding-left: 18px; color: var(--text-muted); font-size: 12.5px; }
+  .steps li { margin-bottom: 4px; }
+  .steps code { font-family: var(--mono); font-size: 11.5px; color: var(--text); }
 
   .drop-overlay {
-    position: fixed; inset: 0; background: rgba(15, 19, 24, 0.88);
-    border: 3px dashed var(--accent); z-index: 200;
+    position: fixed; inset: 0; background: rgba(17, 19, 23, 0.9);
+    border: 2px dashed var(--accent); z-index: 200;
     display: flex; align-items: center; justify-content: center;
-    font-size: 18px; font-weight: 700; color: var(--accent); pointer-events: none;
+    font-size: 15px; font-weight: 500; color: var(--accent); pointer-events: none;
   }
-  .drop-overlay.hidden { display: none; }
 
   .toast {
     position: fixed; bottom: 16px; right: 16px; z-index: 300;
-    background: var(--bg-panel); border: 1px solid var(--accent); color: var(--text);
-    padding: 8px 14px; border-radius: var(--radius); font-size: 12.5px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-    opacity: 0; transform: translateY(8px); pointer-events: none;
-    transition: opacity 0.16s, transform 0.16s;
+    background: var(--bg-elev); border: 1px solid var(--border-strong); color: var(--text);
+    padding: 7px 12px; border-radius: var(--radius); font-size: 12px;
+    opacity: 0; transform: translateY(6px); pointer-events: none;
+    transition: opacity 0.14s, transform 0.14s;
   }
   .toast.show { opacity: 1; transform: translateY(0); }
 
@@ -402,161 +433,140 @@
 </head>
 <body>
 <div class="app">
-  <!-- Top Toolbar -->
   <header class="topbar">
     <div class="brand">
       <h1>ACE Dynamic Categories</h1>
-      <span class="ver">v0.2.0 Builder</span>
-    </div>
-    <div id="datasetPill" class="dataset-pill">
-      <span class="dot"></span>
-      <span id="datasetPillText">No modlist loaded</span>
+      <span id="datasetStat" class="dataset-stat"></span>
     </div>
     <div class="topbar-actions">
-      <button id="btnOpenModlistModal" class="primary">Load Modlist Export</button>
-      <button id="btnOpenImportSqfModal">Import SQF String</button>
-      <button id="btnQuickCopySingle" title="Copy single-line string for CBA Addon Options">Copy CBA String</button>
-      <button id="btnQuickCopySqf" title="Copy formatted cba_settings.sqf">Copy cba_settings.sqf</button>
-      <button id="btnResetAll" class="ghost danger" title="Clear all categories">Reset</button>
+      <button id="btnOpenModlistModal">Load modlist</button>
+      <button id="btnOpenImportSqfModal">Import string</button>
+      <button id="btnQuickCopySingle" class="primary">Copy CBA string</button>
     </div>
   </header>
 
-  <!-- Main 3-Pane Workspace -->
   <main class="workspace">
-    <!-- Left Pane: Categories -->
+    <!-- Left: Categories -->
     <section class="pane">
-      <div class="pane-header">
-        <span class="pane-title">Categories (<span id="catCount">0</span>)</span>
-        <button id="btnAddCategory" class="sm primary">+ New</button>
+      <div class="pane-head">
+        <span class="pane-title">Categories</span>
+        <button id="btnAddCategory" class="sm">+ New</button>
       </div>
       <div class="pane-body">
         <div id="catList" class="cat-list"></div>
       </div>
-      <div class="slot-meter" id="slotMeter">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span>ACE right-panel slots</span>
-          <strong id="slotCountText" style="font-family:var(--mono);">0 / 10</strong>
-        </div>
-        <div class="slot-bar-track"><div id="slotBarFill" class="slot-bar-fill" style="width:0%"></div></div>
-        <div id="slotDetail" style="font-size:11px;color:var(--text-dim);margin-top:4px;"></div>
+      <div class="pane-foot">
+        <span>Arsenal slots <span id="slotCountText" class="slot-val" style="margin-left:4px;">0 / 10</span></span>
+        <button id="btnResetAll" class="xs danger-text" title="Clear all categories">Clear</button>
       </div>
     </section>
 
-    <!-- Center Pane: Loaded Modlist Browser -->
+    <!-- Center: Modlist Browser -->
     <section class="pane">
-      <div class="browser-controls">
-        <div class="filter-row">
+      <div class="browser-bar">
+        <div class="bar-row">
           <div class="search-wrap">
-            <input id="searchInput" type="search" placeholder="Search display name, classname, or mod (space = AND)..." autocomplete="off">
-            <button id="btnClearSearch" class="search-clear hidden" title="Clear search">&times;</button>
+            <input id="searchInput" type="search" placeholder="Search items..." aria-label="Search items" autocomplete="off">
+            <button id="btnClearSearch" class="search-clear hidden" aria-label="Clear search">&times;</button>
           </div>
-          <select id="filterMod" title="Filter by mod">
-            <option value="">All Mods</option>
+          <select id="filterMod" aria-label="Filter by mod">
+            <option value="">All mods</option>
           </select>
-          <select id="filterType" title="Filter by item type">
-            <option value="all">All Arsenal Types</option>
-            <option value="custom_tab">Custom-Tab Eligible (Misc)</option>
-            <option value="misc">Misc Items</option>
-            <option value="misc_goggles">Misc Facewear</option>
-            <option value="weapons">Weapons (Primary/Sec/Handgun)</option>
-            <option value="attachments">Attachments (Optic/Rail/Muzzle/Bipod)</option>
+          <select id="filterType" aria-label="Filter by type">
+            <option value="all">All types</option>
+            <option value="custom_tab">Misc (custom tabs)</option>
+            <option value="weapons">Weapons</option>
+            <option value="attachments">Attachments</option>
             <option value="magazines">Magazines</option>
-            <option value="ordnance">Grenades &amp; Explosives</option>
-            <option value="gear">Clothing &amp; Gear (Uniform/Vest/Pack/Headgear)</option>
-            <option value="equipment">Equipment (NVG/Bino/Radio/Map/Terminal)</option>
+            <option value="ordnance">Grenades &amp; explosives</option>
+            <option value="gear">Clothing &amp; gear</option>
+            <option value="equipment">Equipment</option>
           </select>
+          <button id="btnToggleMoreFilters" class="sm filter-toggle" aria-expanded="false">Filters</button>
         </div>
-        <div class="filter-row">
-          <select id="filterAssign" title="Filter by assignment">
-            <option value="all">All Items</option>
-            <option value="in_active">In Active Category</option>
-            <option value="excluded_active">Excluded in Active Category</option>
-            <option value="unassigned">Unassigned (Not in Any Category)</option>
-            <option value="claimed">Claimed by Any Category</option>
+        <div id="moreFiltersRow" class="more-filters hidden">
+          <select id="filterAssign" aria-label="Filter by assignment">
+            <option value="all">All items</option>
+            <option value="in_active">In active category</option>
+            <option value="excluded_active">Excluded in active</option>
+            <option value="unassigned">Unassigned</option>
+            <option value="claimed">Claimed</option>
           </select>
-          <select id="filterButton" title="Filter by existing ACE/mod button">
-            <option value="">Any ACE Button</option>
+          <select id="filterButton" aria-label="Filter by ACE button">
+            <option value="">All ACE buttons</option>
           </select>
-          <select id="groupBy" title="Group items by">
-            <option value="mod">Group by Mod</option>
-            <option value="type">Group by Item Type</option>
-            <option value="button">Group by ACE Button</option>
-            <option value="none">Flat List</option>
+          <select id="groupBy" aria-label="Group items by">
+            <option value="mod">Group: Mod</option>
+            <option value="type">Group: Type</option>
+            <option value="button">Group: ACE button</option>
+            <option value="none">Flat list</option>
           </select>
-          <select id="sortBy" title="Sort items">
-            <option value="name">Sort: Display Name</option>
+          <select id="sortBy" aria-label="Sort items by">
+            <option value="name">Sort: Name</option>
             <option value="cls">Sort: Classname</option>
           </select>
-          <button id="btnExpandAll" class="xs">Expand All</button>
-          <button id="btnCollapseAll" class="xs">Collapse All</button>
-        </div>
-        <div class="browser-summary">
-          <span id="browserCountText">Load a modlist export or demo dataset to browse items.</span>
-          <span id="activeCatHint"></span>
+          <button id="btnExpandAll" class="xs quiet">Expand all</button>
+          <button id="btnCollapseAll" class="xs quiet">Collapse all</button>
         </div>
       </div>
 
       <div id="batchBar" class="batch-bar hidden">
-        <strong id="batchCountText">0 selected</strong>
-        <button id="btnBatchAdd" class="xs success">+ Add to Category</button>
-        <button id="btnBatchExclude" class="xs danger">&#8856; Exclude in Category</button>
-        <button id="btnBatchRemove" class="xs">Remove from Category</button>
-        <button id="btnBatchClear" class="xs ghost" style="margin-left:auto;">Clear Selection</button>
+        <span id="batchCountText">0 selected</span>
+        <button id="btnBatchAdd" class="xs">+ Add</button>
+        <button id="btnBatchExclude" class="xs">Exclude</button>
+        <button id="btnBatchRemove" class="xs">Remove</button>
+        <button id="btnBatchClear" class="xs quiet" style="margin-left:auto;">Clear</button>
       </div>
 
       <div id="itemBrowserBody" class="pane-body"></div>
     </section>
 
-    <!-- Right Pane: Category Inspector & Output -->
+    <!-- Right: Editor / Output -->
     <section class="pane">
-      <div class="pane-header">
+      <div class="pane-head">
         <div class="tabs">
-          <button id="tabBtnEditor" class="tab-btn active">Category Editor</button>
-          <button id="tabBtnOutput" class="tab-btn">SQF Output</button>
+          <button id="tabBtnEditor" class="tab-btn active">Editor</button>
+          <button id="tabBtnOutput" class="tab-btn">Output</button>
         </div>
-        <span id="validationPill" class="tag misc">Valid</span>
+        <span id="validationFlag" class="hidden" style="font-size:11.5px;"></span>
       </div>
-
       <div id="tabEditor" class="pane-body"></div>
       <div id="tabOutput" class="pane-body hidden"></div>
     </section>
   </main>
 </div>
 
+<!-- Role autocomplete datalist -->
+<datalist id="roleSuggestions"></datalist>
+
 <!-- Load Modlist Modal -->
 <div id="modlistModal" class="modal-backdrop hidden">
   <div class="modal">
     <div class="modal-head">
-      <h2>Load Arma 3 Modlist Export (JSON)</h2>
-      <button class="ghost" data-close-modal="modlistModal">&times;</button>
+      <h2>Load modlist export</h2>
+      <button class="icon-btn" data-close-modal="modlistModal" aria-label="Close">&times;</button>
     </div>
     <div class="modal-body">
-      <div class="steps-box">
-        <strong>How to export your loaded modlist from Arma 3:</strong>
-        <ol>
-          <li>Launch Arma 3 with your modlist (including ACE Dynamic Categories).</li>
-          <li>In <strong>Eden Editor</strong>, click <code>Tools &rarr; ACE Dynamic Categories: Export Modlist Items (JSON)</code> — or run <code>call acat_main_fnc_exportItems;</code> in the debug console.</li>
-          <li>Paste the copied JSON below, click <strong>Paste Clipboard</strong>, or drop a <code>.json</code> file anywhere on this page.</li>
-        </ol>
-      </div>
+      <ol class="steps">
+        <li>In Eden Editor, click <strong>Tools / ACE Dynamic Categories: Export Modlist Items</strong> or run <code>call acat_main_fnc_exportItems;</code>.</li>
+        <li>Paste the clipboard JSON below or open a saved <code>.json</code> file.</li>
+      </ol>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-        <button id="btnPasteClipboardJson" class="primary">Paste from Clipboard</button>
-        <label style="display:inline-flex;">
-          <input id="fileInputJson" type="file" accept=".json,.txt" class="hidden">
-          <button type="button" id="btnPickFileJson">Open .json File</button>
-        </label>
-        <button id="btnLoadDemo" style="margin-left:auto;">Load Demo Dataset (A3 + ACE + KAT)</button>
+        <button id="btnPasteClipboardJson" class="primary">Paste clipboard</button>
+        <input id="fileInputJson" type="file" accept=".json,.txt" class="hidden">
+        <button type="button" id="btnPickFileJson">Open file</button>
+        <button id="btnLoadDemo" class="quiet" style="margin-left:auto;">Load sample items</button>
       </div>
-      <textarea id="modlistJsonInput" rows="9" placeholder='{"format":"acat-export","version":1,"mods":[...],"buttons":[...],"items":[...]}'></textarea>
-      <label class="check-field" id="importEmbeddedCatsWrap" style="display:none;">
+      <textarea id="modlistJsonInput" rows="8" placeholder='{"format":"acat-export","version":1,"mods":[...],"items":[...]}' aria-label="Modlist JSON"></textarea>
+      <label class="check-line hidden" id="importEmbeddedCatsWrap">
         <input type="checkbox" id="chkImportEmbeddedCats">
-        <span>Also import <code>currentCategories</code> found in this export (replaces current categories)</span>
+        <span>Also import categories from this export</span>
       </label>
       <div id="modlistParseMsg" style="font-size:12px;"></div>
     </div>
     <div class="modal-foot">
       <button data-close-modal="modlistModal">Cancel</button>
-      <button id="btnConfirmModlist" class="primary">Load Modlist</button>
+      <button id="btnConfirmModlist" class="primary">Load</button>
     </div>
   </div>
 </div>
@@ -565,55 +575,49 @@
 <div id="importSqfModal" class="modal-backdrop hidden">
   <div class="modal">
     <div class="modal-head">
-      <h2>Import Existing acat_main_categories String</h2>
-      <button class="ghost" data-close-modal="importSqfModal">&times;</button>
+      <h2>Import category string</h2>
+      <button class="icon-btn" data-close-modal="importSqfModal" aria-label="Close">&times;</button>
     </div>
     <div class="modal-body">
-      <div class="steps-box">
-        Paste either a raw <strong>CBA Addon Options</strong> array (<code>[[...], [...]]</code>) or a full <strong>cba_settings.sqf</strong> line (<code>force acat_main_categories = "[...]";</code>). Supports both compact positional and key-value formats.
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button id="btnPasteClipboardSqf" class="primary">Paste clipboard</button>
+        <input id="fileInputSqf" type="file" accept=".sqf,.txt" class="hidden">
+        <button type="button" id="btnPickFileSqf">Open cba_settings.sqf</button>
       </div>
-      <textarea id="importSqfInput" rows="11" placeholder="force acat_main_categories = &quot;[
-    ['Medical - Infantry', '\A3\ui_f\data\igui\cfg\actions\heal_ca.paa', [], ['ACE_fieldDressing', 'ACE_tourniquet']]
-]&quot;;"></textarea>
-      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
-        <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
-          <input type="radio" name="importMode" value="replace" checked> Replace current categories
-        </label>
-        <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
-          <input type="radio" name="importMode" value="append"> Append to current categories
-        </label>
+      <textarea id="importSqfInput" rows="10" placeholder="Paste CBA Addon Options string, force acat_main_categories = &quot;[...]&quot;;, or a full cba_settings.sqf" aria-label="Category string or cba_settings.sqf"></textarea>
+      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+        <label class="check-line"><input type="radio" name="importMode" value="replace" checked> Replace current</label>
+        <label class="check-line"><input type="radio" name="importMode" value="merge"> Merge by ID</label>
+        <label class="check-line"><input type="radio" name="importMode" value="append"> Append</label>
       </div>
       <div id="importSqfStatus" style="font-size:12px;"></div>
     </div>
     <div class="modal-foot">
       <button data-close-modal="importSqfModal">Cancel</button>
-      <button id="btnConfirmImportSqf" class="primary">Import Categories</button>
+      <button id="btnConfirmImportSqf" class="primary">Import</button>
     </div>
   </div>
 </div>
 
-<div id="dropOverlay" class="drop-overlay hidden">Drop JSON modlist export to load</div>
+<div id="dropOverlay" class="drop-overlay hidden">Drop JSON export or cba_settings.sqf</div>
 <div id="toast" class="toast"></div>
 
 <script>
 (() => {
   "use strict";
 
-  // =========================================================================
-  // Constants & Type Metadata
-  // =========================================================================
   const DEFAULT_ICON = "\\z\\ace\\addons\\arsenal\\data\\iconCustom.paa";
   const STORAGE_KEY = "acat_builder_state_v1";
   const GROUP_PAGE_SIZE = 150;
 
   const TYPE_INFO = {
     misc:             { label: "Misc",            group: "misc",        customTab: true  },
-    misc_goggles:     { label: "Misc Facewear",   group: "misc",        customTab: true  },
-    weapon_primary:   { label: "Primary Weapon",  group: "weapons",     customTab: false },
+    misc_goggles:     { label: "Misc facewear",   group: "misc",        customTab: true  },
+    weapon_primary:   { label: "Primary",         group: "weapons",     customTab: false },
     weapon_secondary: { label: "Launcher",        group: "weapons",     customTab: false },
     weapon_handgun:   { label: "Handgun",         group: "weapons",     customTab: false },
     optic:            { label: "Optic",           group: "attachments", customTab: false },
-    rail:             { label: "Rail Attachment", group: "attachments", customTab: false },
+    rail:             { label: "Rail",            group: "attachments", customTab: false },
     muzzle:           { label: "Muzzle",          group: "attachments", customTab: false },
     bipod:            { label: "Bipod",           group: "attachments", customTab: false },
     magazine:         { label: "Magazine",        group: "magazines",   customTab: false },
@@ -630,23 +634,21 @@
     compass:          { label: "Compass",         group: "equipment",   customTab: false },
     radio:            { label: "Radio",           group: "equipment",   customTab: false },
     watch:            { label: "Watch",           group: "equipment",   customTab: false },
-    terminal:         { label: "GPS / Terminal",  group: "equipment",   customTab: false }
+    terminal:         { label: "Terminal",        group: "equipment",   customTab: false }
   };
 
   const ICON_PRESETS = [
-    { label: "Default ACE Custom Icon (empty)", path: "" },
-    { label: "Heal / Basic Medical (Vanilla)", path: "\\A3\\ui_f\\data\\igui\\cfg\\actions\\heal_ca.paa" },
-    { label: "ACE Medical Tab", path: "\\z\\ace\\addons\\medical_treatment\\ui\\icon_medical_ca.paa" },
-    { label: "ACE Advanced Treatment", path: "\\z\\ace\\addons\\medical_gui\\data\\categories\\advanced_treatment.paa" },
-    { label: "ACE Tools Tab", path: "\\z\\ace\\addons\\arsenal\\data\\iconTools.paa" },
-    { label: "Recon / Target (Vanilla)", path: "\\A3\\ui_f\\data\\igui\\cfg\\actions\\ico_ON_ca.paa" },
-    { label: "Repair / Engineer (Vanilla)", path: "\\A3\\ui_f\\data\\igui\\cfg\\actions\\repair_ca.paa" },
-    { label: "Explosives / EOD (Vanilla)", path: "\\A3\\ui_f\\data\\igui\\cfg\\actions\\ico_CPT_start_ON_ca.paa" }
+    { label: "Default ACE icon", path: "" },
+    { label: "Heal (Vanilla)", path: "\\A3\\ui_f\\data\\igui\\cfg\\actions\\heal_ca.paa" },
+    { label: "ACE Medical", path: "\\z\\ace\\addons\\medical_treatment\\ui\\icon_medical_ca.paa" },
+    { label: "ACE Advanced treatment", path: "\\z\\ace\\addons\\medical_gui\\data\\categories\\advanced_treatment.paa" },
+    { label: "ACE Tools", path: "\\z\\ace\\addons\\arsenal\\data\\iconTools.paa" },
+    { label: "Recon (Vanilla)", path: "\\A3\\ui_f\\data\\igui\\cfg\\actions\\ico_ON_ca.paa" },
+    { label: "Repair (Vanilla)", path: "\\A3\\ui_f\\data\\igui\\cfg\\actions\\repair_ca.paa" }
   ];
 
   const COMMON_ROLES = ["medic", "doctor", "engineer", "eod", "sl", "sniper", "recon", "pilot"];
 
-  // Realistic built-in sample dataset for instant testing without Arma open
   const DEMO_EXPORT = {
     format: "acat-export",
     version: 1,
@@ -693,7 +695,6 @@
     currentCategories: "",
     hideButtons: "",
     items: [
-      // Arma 3 Vanilla
       ["FirstAidKit", "First Aid Kit", 0, "misc"],
       ["Medikit", "Medikit", 0, "misc"],
       ["ToolKit", "Toolkit", 0, "misc"],
@@ -728,7 +729,6 @@
       ["ItemWatch", "Watch", 0, "watch"],
       ["ItemGPS", "GPS", 0, "terminal"],
       ["B_UavTerminal", "UAV Terminal [NATO]", 0, "terminal"],
-      // ACE3
       ["ACE_fieldDressing", "Bandage (Basic)", 1, "misc"],
       ["ACE_packingBandage", "Bandage (Packing)", 1, "misc"],
       ["ACE_elasticBandage", "Bandage (Elastic)", 1, "misc"],
@@ -776,7 +776,6 @@
       ["ACE_Can_Franta", "Can of Franta", 1, "misc"],
       ["ACE_SpareBarrel", "Spare Barrel", 1, "misc"],
       ["ACE_Banana", "Banana", 1, "misc"],
-      // KAT - Advanced Medical
       ["kat_larynx", "King LT (Laryngeal Tube)", 2, "misc"],
       ["kat_guedel", "Guedel Tube", 2, "misc"],
       ["kat_accuvac", "Accuvac Suction Device", 2, "misc"],
@@ -793,7 +792,7 @@
   };
 
   // =========================================================================
-  // Core SQF Simple Array Parser, ACAT Importer & Serializer
+  // Core SQF Simple Array Parser, Importer & Serializer
   // =========================================================================
   function parseSQFSimpleArray(src) {
     const text = String(src || "");
@@ -817,36 +816,25 @@
             return out;
           }
         } else {
-          // Backslash is literal in SQF strings
           out += ch;
         }
       }
-      throw new Error(`Unterminated string starting before position ${i}`);
+      throw new Error(`Unterminated string before position ${i}`);
     }
 
     function parseArray() {
-      i++; // '['
+      i++;
       const arr = [];
       skipWS();
-      if (i < len && text[i] === "]") {
-        i++;
-        return arr;
-      }
+      if (i < len && text[i] === "]") { i++; return arr; }
       while (i < len) {
         arr.push(parseValue());
         skipWS();
-        if (i < len && text[i] === ",") {
-          i++;
-          skipWS();
-          continue;
-        }
-        if (i < len && text[i] === "]") {
-          i++;
-          return arr;
-        }
-        throw new Error(`Expected ',' or ']' at position ${i} (near "${text.slice(i, i + 16)}")`);
+        if (i < len && text[i] === ",") { i++; skipWS(); continue; }
+        if (i < len && text[i] === "]") { i++; return arr; }
+        throw new Error(`Expected ',' or ']' at position ${i}`);
       }
-      throw new Error("Unterminated array (missing ']')");
+      throw new Error("Unterminated array");
     }
 
     function parseValue() {
@@ -855,13 +843,8 @@
       const ch = text[i];
       if (ch === "[") return parseArray();
       if (ch === '"' || ch === "'") return parseString();
-      // Number
       const numMatch = text.slice(i).match(/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/);
-      if (numMatch) {
-        i += numMatch[0].length;
-        return Number(numMatch[0]);
-      }
-      // Keywords: true, false, nil
+      if (numMatch) { i += numMatch[0].length; return Number(numMatch[0]); }
       const wordMatch = text.slice(i).match(/^[a-zA-Z_][a-zA-Z0-9_]*/);
       if (wordMatch) {
         const w = wordMatch[0].toLowerCase();
@@ -869,7 +852,7 @@
         if (w === "true") return true;
         if (w === "false") return false;
         if (w === "nil") return null;
-        throw new Error(`Unsupported identifier "${wordMatch[0]}" at position ${i - wordMatch[0].length} (parseSimpleArray only allows strings, numbers, booleans, and arrays)`);
+        throw new Error(`Unsupported identifier "${wordMatch[0]}" at position ${i - wordMatch[0].length}`);
       }
       throw new Error(`Unexpected character "${ch}" at position ${i}`);
     }
@@ -877,87 +860,106 @@
     try {
       skipWS();
       if (i >= len) return { ok: true, value: [] };
-      if (text[i] !== "[") {
-        return { ok: false, error: `Expected '[' at start of SQF simple array (got "${text[i]}")` };
-      }
+      if (text[i] !== "[") return { ok: false, error: `Expected '[' at start of array` };
       const value = parseArray();
       skipWS();
-      if (i < len) {
-        return { ok: false, error: `Trailing characters after array at position ${i}: "${text.slice(i, i + 20)}"` };
-      }
+      if (i < len) return { ok: false, error: `Trailing characters at position ${i}` };
       return { ok: true, value };
     } catch (err) {
       return { ok: false, error: err.message };
     }
   }
 
+  function readSqfStringLiteral(src, startIdx) {
+    const q = src[startIdx];
+    if (q !== '"' && q !== "'") return null;
+    let out = "";
+    let idx = startIdx + 1;
+    while (idx < src.length) {
+      if (src[idx] === q) {
+        if (idx + 1 < src.length && src[idx + 1] === q) { out += q; idx += 2; }
+        else return { value: out, endIdx: idx + 1 };
+      } else {
+        out += src[idx++];
+      }
+    }
+    return null;
+  }
+
   function unwrapCBASetting(raw) {
     let s = String(raw || "").trim();
     if (!s) return "";
 
-    // Strip leading "force acat_main_categories = " or "acat_main_categories ="
-    const assignMatch = s.match(/^(?:force\s+)?acat_main_categories\s*=\s*([\s\S]*)$/i);
-    if (assignMatch) {
-      s = assignMatch[1].trim();
-      if (s.endsWith(";")) s = s.slice(0, -1).trim();
+    // Find an uncommented acat_main_categories = "..." assignment anywhere in the text (supports full cba_settings.sqf)
+    const stripped = s.replace(/\/\*[\s\S]*?\*\//g, (m) => " ".repeat(m.length));
+    const re = /(?:^|[\r\n;])\s*(?:force\s+)?acat_main_categories\s*=\s*/gi;
+    let match;
+    let lastExtracted = null;
+    while ((match = re.exec(stripped)) !== null) {
+      // Skip if this line starts with //
+      const lineStart = stripped.lastIndexOf("\n", match.index) + 1;
+      const prefix = stripped.slice(lineStart, match.index).trim();
+      if (prefix.startsWith("//")) continue;
+      const valStart = match.index + match[0].length;
+      const lit = readSqfStringLiteral(s, valStart);
+      if (lit) {
+        lastExtracted = lit.value.trim();
+      } else if (s[valStart] === "[") {
+        // Direct array literal without outer quotes
+        const semi = s.indexOf(";", valStart);
+        lastExtracted = (semi >= 0 ? s.slice(valStart, semi) : s.slice(valStart)).trim();
+      }
     }
+    if (lastExtracted !== null) return lastExtracted;
 
-    // If wrapped in an outer SQF string literal ("..." or '...'), unescape it
-    if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))) {
-      const q = s[0];
-      let inner = "";
-      let idx = 1;
-      let closedAt = -1;
-      while (idx < s.length) {
-        if (s[idx] === q) {
-          if (idx + 1 < s.length && s[idx + 1] === q) {
-            inner += q;
-            idx += 2;
-          } else {
-            closedAt = idx;
-            break;
-          }
-        } else {
-          inner += s[idx++];
-        }
-      }
-      if (closedAt === s.length - 1) {
-        return inner.trim();
-      }
+    // Standalone outer SQF string literal ("..." or '...')
+    if (s[0] === '"' || s[0] === "'") {
+      const lit = readSqfStringLiteral(s, 0);
+      if (lit && lit.endIdx === s.length) return lit.value.trim();
     }
     return s;
   }
 
-  // Mirrors addons/main/functions/fnc_parseList.sqf
+  function mergeCategoriesById(existing, incoming) {
+    const out = existing.map((c) => makeCategory(c));
+    const idIndex = new Map();
+    out.forEach((c, idx) => {
+      const k = c.id.trim().toLowerCase();
+      if (k) idIndex.set(k, idx);
+    });
+    for (const inc of incoming) {
+      const k = inc.id.trim().toLowerCase();
+      if (k && idIndex.has(k)) {
+        const idx = idIndex.get(k);
+        out[idx] = makeCategory({ ...inc, _uid: out[idx]._uid });
+      } else {
+        const added = makeCategory(inc);
+        if (k) idIndex.set(k, out.length);
+        out.push(added);
+      }
+    }
+    return out;
+  }
+
   function parseAcatList(input, allowSpaces = false) {
     if (Array.isArray(input)) {
-      return input
-        .filter((x) => typeof x === "string")
-        .map((x) => x.trim())
-        .filter((x) => x !== "");
+      return input.filter((x) => typeof x === "string").map((x) => x.trim()).filter((x) => x !== "");
     }
     if (typeof input !== "string") return [];
     if (allowSpaces) {
-      return input
-        .split(/[,;\r\n]+/)
-        .map((part) => part.replace(/[\[\]'"]/g, "").trim())
-        .filter((x) => x !== "");
+      return input.split(/[,;\r\n]+/).map((p) => p.replace(/[\[\]'"]/g, "").trim()).filter((x) => x !== "");
     }
-    return input
-      .split(/[,;'"\[\]\s]+/)
-      .filter((x) => x !== "");
+    return input.split(/[,;'"\[\]\s]+/).filter((x) => x !== "");
   }
 
   let uidCounter = 1;
-  function nextUid() {
-    return `cat_${Date.now().toString(36)}_${uidCounter++}`;
-  }
+  function nextUid() { return `cat_${Date.now().toString(36)}_${uidCounter++}`; }
 
   function makeCategory(overrides = {}) {
     return {
       _uid: overrides._uid || nextUid(),
       id: typeof overrides.id === "string" ? overrides.id : "",
-      name: typeof overrides.name === "string" ? overrides.name : "New Category",
+      name: typeof overrides.name === "string" ? overrides.name : "New category",
       icon: typeof overrides.icon === "string" ? overrides.icon : "",
       roles: Array.isArray(overrides.roles) ? [...overrides.roles] : [],
       excludeRoles: Array.isArray(overrides.excludeRoles) ? [...overrides.excludeRoles] : [],
@@ -974,33 +976,25 @@
     const out = [];
     for (const v of arr) {
       const k = v.toLowerCase();
-      if (!seen.has(k)) {
-        seen.add(k);
-        out.push(v);
-      }
+      if (!seen.has(k)) { seen.add(k); out.push(v); }
     }
     return out;
   }
 
-  // Mirrors addons/main/functions/fnc_getCategories.sqf CBA parsing
   function importCategoriesString(raw) {
     const unwrapped = unwrapCBASetting(raw);
     if (!unwrapped) return { ok: true, categories: [], warnings: [] };
-
     const parsed = parseSQFSimpleArray(unwrapped);
     if (!parsed.ok) return { ok: false, error: parsed.error, categories: [], warnings: [] };
 
     const categories = [];
     const warnings = [];
-
     parsed.value.forEach((entry, idx) => {
       if (!Array.isArray(entry) || entry.length === 0) {
-        warnings.push(`Entry #${idx + 1} is not a non-empty array (skipped).`);
+        warnings.push(`Entry #${idx + 1} skipped.`);
         return;
       }
-
       if (Array.isArray(entry[0])) {
-        // Key-value pairs
         const kv = new Map();
         for (const pair of entry) {
           if (Array.isArray(pair) && pair.length >= 2 && typeof pair[0] === "string") {
@@ -1015,7 +1009,6 @@
         const items = kv.has("items") ? dedupeCaseInsensitive(parseAcatList(kv.get("items"), false)) : [];
         const fromButtons = kv.has("frombuttons") ? dedupeCaseInsensitive(parseAcatList(kv.get("frombuttons"), true)) : [];
         const exclude = kv.has("exclude") ? dedupeCaseInsensitive(parseAcatList(kv.get("exclude"), false)) : [];
-
         let enabled = true;
         if (kv.has("enabled")) {
           const v = kv.get("enabled");
@@ -1026,60 +1019,38 @@
           const v = kv.get("onlyunclaimed");
           onlyUnclaimed = typeof v === "number" ? v > 0 : v === true;
         }
-
         categories.push(makeCategory({
           id: rawId,
           name: rawName || rawId || `Category ${idx + 1}`,
           icon: rawIcon === DEFAULT_ICON ? "" : rawIcon,
-          roles,
-          excludeRoles,
-          items,
-          fromButtons,
-          onlyUnclaimed,
-          exclude,
-          enabled
+          roles, excludeRoles, items, fromButtons, onlyUnclaimed, exclude, enabled
         }));
       } else {
-        // Compact positional: [name, icon, roles, items, (optional exclude)]
         const name = typeof entry[0] === "string" ? entry[0].trim() : `Category ${idx + 1}`;
         const icon = typeof entry[1] === "string" ? entry[1].trim() : "";
         const roles = dedupeCaseInsensitive(parseAcatList(entry[2] ?? [], false).map((r) => r.toLowerCase()));
         const items = dedupeCaseInsensitive(parseAcatList(entry[3] ?? [], false));
         const exclude = dedupeCaseInsensitive(parseAcatList(entry[4] ?? [], false));
-
         categories.push(makeCategory({
           name: name || `Category ${idx + 1}`,
           icon: icon === DEFAULT_ICON ? "" : icon,
-          roles,
-          items,
-          exclude
+          roles, items, exclude
         }));
       }
     });
-
     return { ok: true, categories, warnings };
   }
 
   function sqfDoubleQuoted(str) {
-    const clean = String(str ?? "").replace(/[\r\n]+/g, " ");
-    return '"' + clean.replace(/"/g, '""') + '"';
+    return '"' + String(str ?? "").replace(/[\r\n]+/g, " ").replace(/"/g, '""') + '"';
   }
 
-  // String literal inside an outer double-quoted cba_settings.sqf string:
-  // Outer SQF parser unescapes "" -> "; inner parseSimpleArray unescapes '' -> '
   function sqfInnerSingleQuoted(str) {
-    const clean = String(str ?? "").replace(/[\r\n]+/g, " ");
-    return "'" + clean.replace(/'/g, "''").replace(/"/g, '""') + "'";
+    return "'" + String(str ?? "").replace(/[\r\n]+/g, " ").replace(/'/g, "''").replace(/"/g, '""') + "'";
   }
 
   function canUseCompact(cat) {
-    return (
-      !cat.id.trim() &&
-      cat.enabled &&
-      cat.excludeRoles.length === 0 &&
-      cat.fromButtons.length === 0 &&
-      !cat.onlyUnclaimed
-    );
+    return !cat.id.trim() && cat.enabled && cat.excludeRoles.length === 0 && cat.fromButtons.length === 0 && !cat.onlyUnclaimed;
   }
 
   function buildKVEntries(cat) {
@@ -1098,19 +1069,8 @@
   }
 
   function serializeCategories(categories, formatMode = "auto") {
-    const fmtValSingle = (v) => {
-      if (typeof v === "boolean") return v ? "true" : "false";
-      if (typeof v === "string") return sqfDoubleQuoted(v);
-      if (Array.isArray(v)) return "[" + v.map(fmtValSingle).join(", ") + "]";
-      return String(v);
-    };
-
-    const fmtValInner = (v) => {
-      if (typeof v === "boolean") return v ? "true" : "false";
-      if (typeof v === "string") return sqfInnerSingleQuoted(v);
-      if (Array.isArray(v)) return "[" + v.map(fmtValInner).join(", ") + "]";
-      return String(v);
-    };
+    const fmtSingle = (v) => typeof v === "boolean" ? String(v) : typeof v === "string" ? sqfDoubleQuoted(v) : Array.isArray(v) ? "[" + v.map(fmtSingle).join(", ") + "]" : String(v);
+    const fmtInner = (v) => typeof v === "boolean" ? String(v) : typeof v === "string" ? sqfInnerSingleQuoted(v) : Array.isArray(v) ? "[" + v.map(fmtInner).join(", ") + "]" : String(v);
 
     const singleEntries = [];
     const prettyEntries = [];
@@ -1120,19 +1080,15 @@
       const compactOk = canUseCompact(cat);
       const useCompact = formatMode === "compact" ? compactOk : (formatMode === "auto" && compactOk);
       if (formatMode === "compact" && !compactOk) forcedKvCount++;
-
       if (useCompact) {
         const tuple = [cat.name.trim() || "Category", cat.icon.trim(), cat.roles, cat.items];
         if (cat.exclude.length > 0) tuple.push(cat.exclude);
-        singleEntries.push("[" + tuple.map(fmtValSingle).join(", ") + "]");
-        prettyEntries.push("    [" + tuple.map(fmtValInner).join(", ") + "]");
+        singleEntries.push("[" + tuple.map(fmtSingle).join(", ") + "]");
+        prettyEntries.push("    [" + tuple.map(fmtInner).join(", ") + "]");
       } else {
         const pairs = buildKVEntries(cat);
-        singleEntries.push(
-          "[" + pairs.map(([k, v]) => `[${sqfDoubleQuoted(k)}, ${fmtValSingle(v)}]`).join(", ") + "]"
-        );
-        const lines = pairs.map(([k, v]) => `        [${sqfInnerSingleQuoted(k)}, ${fmtValInner(v)}]`);
-        prettyEntries.push("    [\n" + lines.join(",\n") + "\n    ]");
+        singleEntries.push("[" + pairs.map(([k, v]) => `[${sqfDoubleQuoted(k)}, ${fmtSingle(v)}]`).join(", ") + "]");
+        prettyEntries.push("    [\n" + pairs.map(([k, v]) => `        [${sqfInnerSingleQuoted(k)}, ${fmtInner(v)}]`).join(",\n") + "\n    ]");
       }
     }
 
@@ -1141,17 +1097,13 @@
       ? 'force acat_main_categories = "";'
       : `force acat_main_categories = "[\n${prettyEntries.join(",\n")}\n]";`;
 
-    // Bonus description.ext export
     const extBlocks = categories.map((cat, idx) => {
       const rawId = cat.id.trim() || cat.name.trim() || `category_${idx + 1}`;
       let cls = rawId.replace(/[^a-zA-Z0-9_]/g, "_").replace(/^_+/, "");
       if (!cls || /^[0-9]/.test(cls)) cls = "cat_" + cls;
       const q = (s) => '"' + String(s ?? "").replace(/[\r\n]+/g, " ").replace(/"/g, '""') + '"';
       const arr = (a) => "{" + a.map(q).join(", ") + "}";
-      const lines = [
-        `    class ${cls} {`,
-        `        name = ${q(cat.name.trim() || cls)};`
-      ];
+      const lines = [`    class ${cls} {`, `        name = ${q(cat.name.trim() || cls)};`];
       if (cat.icon.trim()) lines.push(`        icon = ${q(cat.icon.trim())};`);
       lines.push(`        roles[] = ${arr(cat.roles)};`);
       if (cat.excludeRoles.length > 0) lines.push(`        excludeRoles[] = ${arr(cat.excludeRoles)};`);
@@ -1171,44 +1123,28 @@
     return { singleLine, cbaSettings, descriptionExt, forcedKvCount };
   }
 
-  // =========================================================================
-  // Modlist JSON Parser & Category Resolution Preview (mirrors fnc_getCategories)
-  // =========================================================================
   function parseModlistJSON(text) {
     let data;
-    try {
-      data = JSON.parse(text);
-    } catch (err) {
-      return { ok: false, error: `Invalid JSON: ${err.message}` };
-    }
-
+    try { data = JSON.parse(text); } catch (err) { return { ok: false, error: `Invalid JSON: ${err.message}` }; }
     const rawItems = Array.isArray(data) ? data : data?.items;
-    if (!Array.isArray(rawItems)) {
-      return { ok: false, error: 'JSON must contain an "items" array.' };
-    }
+    if (!Array.isArray(rawItems)) return { ok: false, error: 'JSON must contain an "items" array.' };
 
     const mods = Array.isArray(data?.mods) ? data.mods.map(String) : [];
     const modIndexMap = new Map();
     mods.forEach((m, idx) => modIndexMap.set(m, idx));
-
-    function ensureMod(modName) {
-      const m = (modName || "Unknown Mod").trim() || "Unknown Mod";
-      if (!modIndexMap.has(m)) {
-        modIndexMap.set(m, mods.length);
-        mods.push(m);
-      }
+    const ensureMod = (modName) => {
+      const m = (modName || "Unknown mod").trim() || "Unknown mod";
+      if (!modIndexMap.has(m)) { modIndexMap.set(m, mods.length); mods.push(m); }
       return modIndexMap.get(m);
-    }
+    };
 
     const buttons = Array.isArray(data?.buttons)
-      ? data.buttons
-          .filter((b) => b && typeof b.name === "string")
-          .map((b) => ({
-            name: b.name,
-            nameLower: b.name.toLowerCase(),
-            icon: typeof b.icon === "string" ? b.icon : "",
-            items: Array.isArray(b.items) ? b.items.filter((x) => typeof x === "string") : []
-          }))
+      ? data.buttons.filter((b) => b && typeof b.name === "string").map((b) => ({
+          name: b.name,
+          nameLower: b.name.toLowerCase(),
+          icon: typeof b.icon === "string" ? b.icon : "",
+          items: Array.isArray(b.items) ? b.items.filter((x) => typeof x === "string") : []
+        }))
       : [];
 
     const itemButtonMap = new Map();
@@ -1227,16 +1163,13 @@
       if (Array.isArray(entry)) {
         cls = String(entry[0] ?? "").trim();
         name = String(entry[1] ?? cls).trim() || cls;
-        if (typeof entry[2] === "number" && entry[2] >= 0 && entry[2] < mods.length) {
-          modIdx = entry[2];
-        } else {
-          modIdx = ensureMod(String(entry[2] ?? "Unknown Mod"));
-        }
+        modIdx = (typeof entry[2] === "number" && entry[2] >= 0 && entry[2] < mods.length)
+          ? entry[2] : ensureMod(String(entry[2] ?? "Unknown mod"));
         type = String(entry[3] ?? "misc");
       } else if (entry && typeof entry === "object") {
         cls = String(entry.cls ?? entry.class ?? entry.classname ?? entry.className ?? "").trim();
         name = String(entry.name ?? entry.displayName ?? cls).trim() || cls;
-        modIdx = ensureMod(String(entry.mod ?? entry.modName ?? "Unknown Mod"));
+        modIdx = ensureMod(String(entry.mod ?? entry.modName ?? "Unknown mod"));
         type = String(entry.type ?? "misc");
       }
       if (!cls) continue;
@@ -1246,15 +1179,9 @@
 
       const info = TYPE_INFO[type] || { label: type, group: "misc", customTab: type === "misc" || type === "misc_goggles" };
       items.push({
-        cls,
-        clsLower,
-        name,
-        nameLower: name.toLowerCase(),
-        mod: mods[modIdx] || "Unknown Mod",
-        modIdx,
-        type,
-        typeLabel: info.label,
-        typeGroup: info.group,
+        cls, clsLower, name, nameLower: name.toLowerCase(),
+        mod: mods[modIdx] || "Unknown mod", modIdx, type,
+        typeLabel: info.label, typeGroup: info.group,
         customEligible: info.customTab,
         buttonNames: itemButtonMap.get(clsLower) || []
       });
@@ -1266,10 +1193,7 @@
     return {
       ok: true,
       dataset: {
-        mods,
-        items,
-        buttons,
-        itemByClassLower,
+        mods, items, buttons, itemByClassLower,
         armaVersion: typeof data?.armaVersion === "string" ? data.armaVersion : "",
         currentCategories: typeof data?.currentCategories === "string" ? data.currentCategories : "",
         hideButtons: typeof data?.hideButtons === "string" ? data.hideButtons : ""
@@ -1277,27 +1201,22 @@
     };
   }
 
-  // Mirrors Pass 1 & Pass 2 of fnc_getCategories.sqf
   function computeResolution(categories, dataset) {
     const buttonItemsMap = new Map();
     if (dataset) {
       for (const b of dataset.buttons) {
-        const key = b.nameLower;
-        const list = buttonItemsMap.get(key) || [];
+        const list = buttonItemsMap.get(b.nameLower) || [];
         list.push(...b.items);
-        buttonItemsMap.set(key, list);
+        buttonItemsMap.set(b.nameLower, list);
       }
     }
 
-    const enabledCats = categories.filter((c) => c.enabled);
     const explicitlyListedLower = new Set();
-    const pass1 = new Map();
-
-    for (const cat of enabledCats) {
+    for (const cat of categories.filter((c) => c.enabled)) {
       const exLower = new Set(cat.exclude.map((x) => x.toLowerCase()));
-      const explicit = dedupeCaseInsensitive(cat.items).filter((x) => !exLower.has(x.toLowerCase()));
-      for (const x of explicit) explicitlyListedLower.add(x.toLowerCase());
-      pass1.set(cat._uid, { explicit, exLower });
+      for (const x of dedupeCaseInsensitive(cat.items)) {
+        if (!exLower.has(x.toLowerCase())) explicitlyListedLower.add(x.toLowerCase());
+      }
     }
 
     const perCategory = new Map();
@@ -1310,80 +1229,45 @@
       let pulled = [];
       for (const btnName of cat.fromButtons) {
         const k = btnName.trim().toLowerCase();
-        // Match direct button name (also support $STR_ACE_Medical_Treatment_medicalTab -> Medical Items in demo/common case)
         let bItems = buttonItemsMap.get(k);
-        if (!bItems && k === "$str_ace_medical_treatment_medicaltab") {
-          bItems = buttonItemsMap.get("medical items");
-        }
+        if (!bItems && k === "$str_ace_medical_treatment_medicaltab") bItems = buttonItemsMap.get("medical items");
         if (bItems) pulled.push(...bItems);
       }
       pulled = dedupeCaseInsensitive(pulled).filter((x) => !exLower.has(x.toLowerCase()));
-      if (cat.onlyUnclaimed) {
-        pulled = pulled.filter((x) => !explicitlyListedLower.has(x.toLowerCase()));
-      }
+      if (cat.onlyUnclaimed) pulled = pulled.filter((x) => !explicitlyListedLower.has(x.toLowerCase()));
 
       const resolved = dedupeCaseInsensitive([...explicit, ...pulled]);
-      const unknown = dataset
-        ? resolved.filter((x) => !dataset.itemByClassLower.has(x.toLowerCase()))
-        : [];
+      const unknown = dataset ? resolved.filter((x) => !dataset.itemByClassLower.has(x.toLowerCase())) : [];
       const customTabItems = dataset
-        ? resolved.filter((x) => {
-            const it = dataset.itemByClassLower.get(x.toLowerCase());
-            return !it || it.customEligible;
-          })
+        ? resolved.filter((x) => { const it = dataset.itemByClassLower.get(x.toLowerCase()); return !it || it.customEligible; })
         : resolved;
 
       const usesSlot = cat.enabled && customTabItems.length > 0;
-      if (cat.enabled) {
-        for (const x of resolved) allClaimedLower.add(x.toLowerCase());
-      }
+      if (cat.enabled) for (const x of resolved) allClaimedLower.add(x.toLowerCase());
 
-      perCategory.set(cat._uid, {
-        explicit,
-        pulled,
-        resolved,
-        unknown,
-        customTabCount: customTabItems.length,
-        usesSlot
-      });
+      perCategory.set(cat._uid, { explicit, pulled, resolved, unknown, customTabCount: customTabItems.length, usesSlot });
     }
 
-    // Estimate remaining original ACE/mod buttons
     const originalButtonCount = dataset ? dataset.buttons.length : 0;
     const customCategorySlots = categories.filter((c) => perCategory.get(c._uid)?.usesSlot).length;
-
-    return {
-      perCategory,
-      allClaimedLower,
-      originalButtonCount,
-      customCategorySlots,
-      maxTotalSlots: originalButtonCount + customCategorySlots
-    };
+    return { perCategory, allClaimedLower, originalButtonCount, customCategorySlots, maxTotalSlots: originalButtonCount + customCategorySlots };
   }
 
   // =========================================================================
-  // Application State
+  // State
   // =========================================================================
   const state = {
     dataset: null,
-    datasetLabel: "",
     categories: [],
     selectedCatUid: null,
-    rightTab: "editor", // "editor" | "output"
-    formatMode: "auto", // "auto" | "kv" | "compact"
-    filters: {
-      query: "",
-      mod: "",
-      type: "all",
-      assign: "all",
-      button: "",
-      groupBy: "mod",
-      sortBy: "name"
-    },
+    rightTab: "editor",
+    formatMode: "auto",
+    showMoreFilters: false,
+    filters: { query: "", mod: "", type: "all", assign: "all", button: "", groupBy: "mod", sortBy: "name" },
     collapsedGroups: new Set(),
     groupLimits: new Map(),
-    selectedItems: new Set(), // lowercase classnames for batch ops
-    assignedSearch: ""
+    selectedItems: new Set(),
+    advancedOpenByUid: new Map()
   };
 
   function saveState() {
@@ -1393,44 +1277,31 @@
         selectedCatUid: state.selectedCatUid,
         formatMode: state.formatMode
       }));
-    } catch (_) {
-      // Ignore storage quota / private mode errors
-    }
+    } catch (_) {}
   }
 
   function loadSavedState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return false;
-      const parsed = JSON.parse(raw);
+      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
       if (Array.isArray(parsed?.categories)) {
         state.categories = parsed.categories.map((c) => makeCategory(c));
-        state.selectedCatUid = parsed.selectedCatUid && state.categories.some((c) => c._uid === parsed.selectedCatUid)
-          ? parsed.selectedCatUid
-          : (state.categories[0]?._uid || null);
-        if (["auto", "kv", "compact"].includes(parsed.formatMode)) {
-          state.formatMode = parsed.formatMode;
-        }
-        return true;
+        state.selectedCatUid = state.categories.some((c) => c._uid === parsed.selectedCatUid)
+          ? parsed.selectedCatUid : (state.categories[0]?._uid || null);
+        if (["auto", "kv", "compact"].includes(parsed.formatMode)) state.formatMode = parsed.formatMode;
       }
     } catch (_) {}
-    return false;
   }
 
   function getActiveCategory() {
     return state.categories.find((c) => c._uid === state.selectedCatUid) || null;
   }
 
-  // =========================================================================
-  // Helpers & Toast
-  // =========================================================================
+  function hasAdvancedValues(cat) {
+    return Boolean(cat.id.trim() || cat.icon.trim() || !cat.enabled || cat.excludeRoles.length || cat.fromButtons.length || cat.onlyUnclaimed || cat.exclude.length);
+  }
+
   function escHtml(s) {
-    return String(s ?? "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
+    return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
   let toastTimer = null;
@@ -1439,32 +1310,22 @@
     el.textContent = msg;
     el.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
   }
 
   async function copyText(text, label = "Copied") {
     try {
       await navigator.clipboard.writeText(text);
-      showToast(label);
     } catch (_) {
       const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      ta.remove();
-      showToast(label);
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
     }
+    showToast(label);
   }
 
-  function openModal(id) {
-    document.getElementById(id).classList.remove("hidden");
-  }
-  function closeModal(id) {
-    document.getElementById(id).classList.add("hidden");
-  }
+  const openModal = (id) => document.getElementById(id).classList.remove("hidden");
+  const closeModal = (id) => document.getElementById(id).classList.add("hidden");
 
   // =========================================================================
   // Validation
@@ -1472,53 +1333,30 @@
   function validateAll(resolution, serialized) {
     const errors = [];
     const warnings = [];
-
-    // Self-check generated single-line SQF
     const check = parseSQFSimpleArray(serialized.singleLine);
-    if (!check.ok) {
-      errors.push(`Generated SQF syntax check failed: ${check.error}`);
-    }
-
-    // Check cba_settings.sqf round-trip
+    if (!check.ok) errors.push(`SQF syntax error: ${check.error}`);
     if (state.categories.length > 0) {
       const rt = importCategoriesString(serialized.cbaSettings);
-      if (!rt.ok) {
-        errors.push(`cba_settings.sqf round-trip check failed: ${rt.error}`);
-      }
+      if (!rt.ok) errors.push(`cba_settings.sqf syntax error: ${rt.error}`);
     }
-
-    // Check duplicate explicit IDs
-    const seenIds = new Map();
+    const seenIds = new Set();
     for (const cat of state.categories) {
-      if (!cat.name.trim() && !cat.id.trim()) {
-        warnings.push("A category has an empty name and no ID.");
-      }
       const id = cat.id.trim().toLowerCase();
       if (id) {
-        if (seenIds.has(id)) {
-          warnings.push(`Duplicate category ID "${cat.id}" (later entry will override earlier one).`);
-        }
-        seenIds.set(id, true);
+        if (seenIds.has(id)) warnings.push(`Duplicate ID "${cat.id}" overrides the earlier entry.`);
+        seenIds.add(id);
       }
       if (cat.enabled && cat.items.length === 0 && cat.fromButtons.length === 0) {
-        warnings.push(`"${cat.name || cat.id || "Unnamed"}" has no items and no fromButtons.`);
+        warnings.push(`"${cat.name || cat.id || "Unnamed"}" has no items.`);
       }
       const res = resolution.perCategory.get(cat._uid);
       if (res && res.unknown.length > 0) {
-        warnings.push(`"${cat.name || cat.id}" references ${res.unknown.length} classname(s) not in loaded modlist.`);
+        warnings.push(`"${cat.name || cat.id}" has ${res.unknown.length} item(s) not in the loaded modlist.`);
       }
     }
-
-    if (resolution.customCategorySlots > 10) {
-      warnings.push(`${resolution.customCategorySlots} enabled custom-tab categories exceed ACE's 10 right-panel button slots.`);
-    } else if (resolution.maxTotalSlots > 10 && state.dataset) {
-      warnings.push(`${resolution.customCategorySlots} custom + ${resolution.originalButtonCount} existing ACE buttons = ${resolution.maxTotalSlots} > 10 slots (hide unused ACE buttons in acat_main_hideButtons if needed).`);
+    if (resolution.maxTotalSlots > 10) {
+      warnings.push(`${resolution.maxTotalSlots} buttons exceed ACE's 10 right-panel slots.`);
     }
-
-    if (serialized.forcedKvCount > 0) {
-      warnings.push(`${serialized.forcedKvCount} category(ies) used key-value format because they use advanced options not supported by compact positional format.`);
-    }
-
     return { errors, warnings };
   }
 
@@ -1534,111 +1372,82 @@
     cachedSerialized = serializeCategories(state.categories, state.formatMode);
     const validation = validateAll(cachedResolution, cachedSerialized);
 
-    renderDatasetPill();
+    renderHeader();
+    renderRoleDatalist();
     renderCategoryList(cachedResolution);
-    renderSlotMeter(cachedResolution);
+    renderSlotFooter(cachedResolution);
     renderItemBrowser(cachedResolution);
-    renderValidationPill(validation);
-    if (state.rightTab === "editor") {
-      renderCategoryEditor(cachedResolution);
+    renderValidationFlag(validation);
+
+    if (state.rightTab === "editor") renderCategoryEditor(cachedResolution);
+    else renderOutputPanel(cachedSerialized, validation);
+  }
+
+  function renderHeader() {
+    const el = document.getElementById("datasetStat");
+    el.textContent = state.dataset ? `${state.dataset.items.length.toLocaleString()} items` : "";
+  }
+
+  function renderRoleDatalist() {
+    const roles = new Set(COMMON_ROLES);
+    for (const c of state.categories) {
+      c.roles.forEach((r) => roles.add(r));
+      c.excludeRoles.forEach((r) => roles.add(r));
+    }
+    document.getElementById("roleSuggestions").innerHTML = [...roles].map((r) => `<option value="${escHtml(r)}">`).join("");
+  }
+
+  function renderValidationFlag(v) {
+    const flag = document.getElementById("validationFlag");
+    if (v.errors.length > 0) {
+      flag.classList.remove("hidden");
+      flag.style.color = "var(--red)";
+      flag.textContent = `${v.errors.length} error${v.errors.length > 1 ? "s" : ""}`;
+    } else if (v.warnings.length > 0) {
+      flag.classList.remove("hidden");
+      flag.style.color = "var(--accent)";
+      flag.textContent = `${v.warnings.length} warning${v.warnings.length > 1 ? "s" : ""}`;
     } else {
-      renderOutputPanel(cachedResolution, cachedSerialized, validation);
+      flag.classList.add("hidden");
     }
   }
 
-  function renderDatasetPill() {
-    const pill = document.getElementById("datasetPill");
-    const txt = document.getElementById("datasetPillText");
-    if (!state.dataset) {
-      pill.classList.remove("loaded");
-      txt.textContent = "No modlist loaded";
-    } else {
-      pill.classList.add("loaded");
-      txt.textContent = `${state.dataset.items.length.toLocaleString()} items · ${state.dataset.mods.length} mods · ${state.dataset.buttons.length} buttons` +
-        (state.datasetLabel ? ` (${state.datasetLabel})` : "");
-    }
-  }
-
-  function renderValidationPill(validation) {
-    const pill = document.getElementById("validationPill");
-    if (validation.errors.length > 0) {
-      pill.className = "tag exrole";
-      pill.textContent = `${validation.errors.length} Error${validation.errors.length > 1 ? "s" : ""}`;
-    } else if (validation.warnings.length > 0) {
-      pill.className = "tag accent";
-      pill.textContent = `${validation.warnings.length} Notice${validation.warnings.length > 1 ? "s" : ""}`;
-    } else {
-      pill.className = "tag misc";
-      pill.textContent = "Valid SQF";
-    }
-  }
-
-  function renderSlotMeter(res) {
-    const countEl = document.getElementById("slotCountText");
-    const fillEl = document.getElementById("slotBarFill");
-    const detailEl = document.getElementById("slotDetail");
-    const total = res.customCategorySlots;
-    const combined = res.maxTotalSlots;
-
-    countEl.textContent = state.dataset
-      ? `${total} + ${res.originalButtonCount} ACE / 10`
-      : `${total} / 10`;
-
-    const pct = Math.min(100, ((state.dataset ? combined : total) / 10) * 100);
-    fillEl.style.width = `${pct}%`;
-    fillEl.className = "slot-bar-fill" + ((state.dataset ? combined : total) > 10 ? " over" : ((state.dataset ? combined : total) >= 8 ? " warn" : ""));
-
-    detailEl.textContent = state.dataset
-      ? "Only enabled categories with Misc items use a right-panel slot. Hide unused ACE buttons via acat_main_hideButtons."
-      : "ACE Arsenal has 10 right-panel custom button slots shared across mods.";
+  function renderSlotFooter(res) {
+    const el = document.getElementById("slotCountText");
+    const used = state.dataset ? res.maxTotalSlots : res.customCategorySlots;
+    el.textContent = `${used} / 10`;
+    el.className = "slot-val" + (used > 10 ? " over" : used >= 8 ? " warn" : "");
+    el.title = state.dataset ? `${res.customCategorySlots} custom, ${res.originalButtonCount} existing ACE buttons` : "";
   }
 
   function renderCategoryList(res) {
-    document.getElementById("catCount").textContent = String(state.categories.length);
     const list = document.getElementById("catList");
-
     if (state.categories.length === 0) {
-      list.innerHTML = `
-        <div class="empty-state" style="padding:20px 12px;">
-          <p style="margin-bottom:10px;">No categories yet.</p>
-          <button class="sm primary" id="btnEmptyAddCat">+ Create First Category</button>
-        </div>
-      `;
-      document.getElementById("btnEmptyAddCat").addEventListener("click", () => addCategory());
+      list.innerHTML = `<div class="list-empty">No categories yet.</div>`;
       return;
     }
 
     list.innerHTML = state.categories.map((cat, idx) => {
       const selected = cat._uid === state.selectedCatUid;
       const r = res.perCategory.get(cat._uid);
-      const roleTags = cat.roles.length === 0
-        ? `<span class="tag">Everyone</span>`
-        : cat.roles.slice(0, 3).map((rl) => `<span class="tag role">${escHtml(rl)}</span>`).join("") +
-          (cat.roles.length > 3 ? `<span class="tag role">+${cat.roles.length - 3}</span>` : "");
-      const exRoleTags = cat.excludeRoles.slice(0, 2).map((rl) => `<span class="tag exrole">-${escHtml(rl)}</span>`).join("") +
-        (cat.excludeRoles.length > 2 ? `<span class="tag exrole">-${cat.excludeRoles.length - 2} more</span>` : "");
-      const idTag = cat.id.trim() ? `<span class="tag mono">#${escHtml(cat.id.trim())}</span>` : "";
-      const countLabel = cat.fromButtons.length > 0
-        ? `${cat.items.length} + ${cat.fromButtons.length} btn (${r.resolved.length})`
-        : `${cat.items.length} item${cat.items.length === 1 ? "" : "s"}`;
+      const subParts = [];
+      if (!cat.enabled) subParts.push("disabled");
+      if (cat.roles.length > 0) subParts.push(cat.roles.join(", "));
+      if (cat.excludeRoles.length > 0) subParts.push("not " + cat.excludeRoles.join(", "));
+      const sub = subParts.join(" / ");
 
       return `
-        <div class="cat-card ${selected ? "selected" : ""} ${cat.enabled ? "" : "disabled"}" data-cat-uid="${cat._uid}">
-          <div class="cat-card-top">
-            <span class="cat-status" title="${cat.enabled ? "Enabled" : "Disabled"}"></span>
-            <span class="cat-name" title="${escHtml(cat.name)}">${escHtml(cat.name || "(unnamed)")}</span>
-            <div class="cat-actions">
-              <button class="ghost xs" data-move-cat="${cat._uid}" data-dir="-1" title="Move up" ${idx === 0 ? "disabled" : ""}>&#9650;</button>
-              <button class="ghost xs" data-move-cat="${cat._uid}" data-dir="1" title="Move down" ${idx === state.categories.length - 1 ? "disabled" : ""}>&#9660;</button>
-              <button class="ghost xs" data-dup-cat="${cat._uid}" title="Duplicate">&#10064;</button>
-              <button class="ghost xs" data-del-cat="${cat._uid}" title="Delete">&times;</button>
-            </div>
+        <div class="cat-row ${selected ? "selected" : ""} ${cat.enabled ? "" : "disabled"}" data-cat-uid="${cat._uid}">
+          <div class="cat-row-main">
+            <div class="cat-row-name">${escHtml(cat.name || "(unnamed)")}</div>
+            ${sub ? `<div class="cat-row-sub">${escHtml(sub)}</div>` : ""}
           </div>
-          <div class="cat-meta">
-            ${idTag}
-            <span class="tag ${r.usesSlot ? "misc" : ""}">${countLabel}</span>
-            ${roleTags}
-            ${exRoleTags}
+          <span class="cat-row-count">${r.resolved.length}</span>
+          <div class="cat-row-actions">
+            <button class="icon-btn" data-move-cat="${cat._uid}" data-dir="-1" aria-label="Move up" ${idx === 0 ? "disabled" : ""}>&#9650;</button>
+            <button class="icon-btn" data-move-cat="${cat._uid}" data-dir="1" aria-label="Move down" ${idx === state.categories.length - 1 ? "disabled" : ""}>&#9660;</button>
+            <button class="icon-btn" data-dup-cat="${cat._uid}" aria-label="Duplicate">&#10064;</button>
+            <button class="icon-btn danger-text" data-del-cat="${cat._uid}" aria-label="Delete">&times;</button>
           </div>
         </div>
       `;
@@ -1648,26 +1457,22 @@
   function populateFilterDropdowns() {
     const modSel = document.getElementById("filterMod");
     const btnSel = document.getElementById("filterButton");
-
     if (!state.dataset) {
-      modSel.innerHTML = `<option value="">All Mods</option>`;
-      btnSel.innerHTML = `<option value="">Any ACE Button</option>`;
+      modSel.innerHTML = `<option value="">All mods</option>`;
+      btnSel.innerHTML = `<option value="">All ACE buttons</option>`;
       return;
     }
-
     const modCounts = new Map();
-    for (const it of state.dataset.items) {
-      modCounts.set(it.mod, (modCounts.get(it.mod) || 0) + 1);
-    }
+    for (const it of state.dataset.items) modCounts.set(it.mod, (modCounts.get(it.mod) || 0) + 1);
     const sortedMods = [...modCounts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
     const prevMod = state.filters.mod;
-    modSel.innerHTML = `<option value="">All Mods (${sortedMods.length})</option>` +
+    modSel.innerHTML = `<option value="">All mods (${sortedMods.length})</option>` +
       sortedMods.map(([m, c]) => `<option value="${escHtml(m)}">${escHtml(m)} (${c})</option>`).join("");
     modSel.value = modCounts.has(prevMod) ? prevMod : "";
     state.filters.mod = modSel.value;
 
     const prevBtn = state.filters.button;
-    btnSel.innerHTML = `<option value="">Any ACE Button (${state.dataset.buttons.length})</option>` +
+    btnSel.innerHTML = `<option value="">All ACE buttons</option>` +
       state.dataset.buttons.map((b) => `<option value="${escHtml(b.name)}">${escHtml(b.name)} (${b.items.length})</option>`).join("");
     btnSel.value = state.dataset.buttons.some((b) => b.name === prevBtn) ? prevBtn : "";
     state.filters.button = btnSel.value;
@@ -1678,107 +1483,66 @@
     const active = getActiveCategory();
     const activeItemsLower = active ? new Set(active.items.map((x) => x.toLowerCase())) : new Set();
     const activeExLower = active ? new Set(active.exclude.map((x) => x.toLowerCase())) : new Set();
-
     const terms = state.filters.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const { mod, type, assign, button, sortBy } = state.filters;
 
     const out = [];
     for (const it of state.dataset.items) {
       if (mod && it.mod !== mod) continue;
-
       if (type !== "all") {
-        if (type === "custom_tab") {
-          if (!it.customEligible) continue;
-        } else if (type === "misc" || type === "misc_goggles") {
-          if (it.type !== type) continue;
-        } else if (it.typeGroup !== type) {
-          continue;
-        }
+        if (type === "custom_tab") { if (!it.customEligible) continue; }
+        else if (it.typeGroup !== type) continue;
       }
-
       if (button && !it.buttonNames.includes(button)) continue;
-
       if (assign === "in_active" && !activeItemsLower.has(it.clsLower)) continue;
       if (assign === "excluded_active" && !activeExLower.has(it.clsLower)) continue;
       if (assign === "unassigned" && res.allClaimedLower.has(it.clsLower)) continue;
       if (assign === "claimed" && !res.allClaimedLower.has(it.clsLower)) continue;
-
       if (terms.length > 0) {
         const hay = it.nameLower + " " + it.clsLower + " " + it.mod.toLowerCase();
         let ok = true;
-        for (const t of terms) {
-          if (!hay.includes(t)) { ok = false; break; }
-        }
+        for (const t of terms) { if (!hay.includes(t)) { ok = false; break; } }
         if (!ok) continue;
       }
-
       out.push(it);
     }
 
-    if (sortBy === "cls") {
-      out.sort((a, b) => a.clsLower.localeCompare(b.clsLower));
-    } else {
-      out.sort((a, b) => a.nameLower.localeCompare(b.nameLower) || a.clsLower.localeCompare(b.clsLower));
-    }
+    if (sortBy === "cls") out.sort((a, b) => a.clsLower.localeCompare(b.clsLower));
+    else out.sort((a, b) => a.nameLower.localeCompare(b.nameLower) || a.clsLower.localeCompare(b.clsLower));
     return out;
-  }
-
-  function buildItemMembershipMap() {
-    const map = new Map();
-    for (const cat of state.categories) {
-      const label = cat.name.trim() || cat.id.trim() || "Unnamed";
-      for (const cls of cat.items) {
-        const k = cls.toLowerCase();
-        if (!map.has(k)) map.set(k, []);
-        map.get(k).push({ uid: cat._uid, label });
-      }
-    }
-    return map;
   }
 
   function renderItemBrowser(res) {
     const body = document.getElementById("itemBrowserBody");
-    const countText = document.getElementById("browserCountText");
-    const activeHint = document.getElementById("activeCatHint");
-    const active = getActiveCategory();
-
-    activeHint.innerHTML = active
-      ? `Target: <strong style="color:var(--accent);">${escHtml(active.name || active.id || "Unnamed")}</strong>`
-      : `<span style="color:var(--text-dim);">Create or select a category to assign items</span>`;
-
     updateBatchBar();
 
     if (!state.dataset) {
-      countText.textContent = "No modlist loaded.";
       body.innerHTML = `
-        <div class="empty-state">
-          <h3>Load Your Arma 3 Modlist</h3>
-          <p>Export all loaded ACE Arsenal items and right-panel buttons in one click from Eden Editor (<strong>Tools &rarr; ACE Dynamic Categories: Export Modlist Items</strong>) or run <code>call acat_main_fnc_exportItems;</code>.</p>
-          <div class="btn-row">
-            <button class="primary" id="btnEmptyLoadModlist">Load Modlist Export (JSON)</button>
-            <button id="btnEmptyLoadDemo">Try Built-in Demo Dataset (A3 + ACE + KAT)</button>
-            <button id="btnEmptyImportSqf">Import Existing acat_main_categories</button>
+        <div class="empty">
+          <h2>Load a modlist export</h2>
+          <p>Run <code>call acat_main_fnc_exportItems;</code> in Arma 3 or use the Eden Tools menu, then paste the JSON here.</p>
+          <div class="empty-actions">
+            <button class="primary" id="btnEmptyLoadModlist">Load modlist</button>
+            <button id="btnEmptyImportSqf">Import string</button>
+            <button id="btnEmptyLoadDemo">Load sample items</button>
           </div>
         </div>
       `;
       document.getElementById("btnEmptyLoadModlist").addEventListener("click", () => openModal("modlistModal"));
-      document.getElementById("btnEmptyLoadDemo").addEventListener("click", () => loadDemoDataset());
       document.getElementById("btnEmptyImportSqf").addEventListener("click", () => openModal("importSqfModal"));
+      document.getElementById("btnEmptyLoadDemo").addEventListener("click", () => loadDemoDataset());
       return;
     }
 
     const filtered = getFilteredItems(res);
-    const total = state.dataset.items.length;
-    countText.textContent = `Showing ${filtered.length.toLocaleString()} of ${total.toLocaleString()} items`;
-
     if (filtered.length === 0) {
-      body.innerHTML = `<div class="empty-state"><p>No items match the current search and filters.</p></div>`;
+      body.innerHTML = `<div class="empty"><p>No matching items.</p></div>`;
       return;
     }
 
+    const active = getActiveCategory();
     const activeItemsLower = active ? new Set(active.items.map((x) => x.toLowerCase())) : new Set();
     const activeExLower = active ? new Set(active.exclude.map((x) => x.toLowerCase())) : new Set();
-    const membership = buildItemMembershipMap();
 
     const groups = new Map();
     const groupBy = state.filters.groupBy;
@@ -1790,14 +1554,14 @@
         if (!groups.has(it.typeLabel)) groups.set(it.typeLabel, []);
         groups.get(it.typeLabel).push(it);
       } else if (groupBy === "button") {
-        const bNames = it.buttonNames.length > 0 ? it.buttonNames : ["(No ACE Custom Button)"];
+        const bNames = it.buttonNames.length > 0 ? it.buttonNames : ["Other"];
         for (const bn of bNames) {
           if (!groups.has(bn)) groups.set(bn, []);
           groups.get(bn).push(it);
         }
       } else {
-        if (!groups.has("All Matching Items")) groups.set("All Matching Items", []);
-        groups.get("All Matching Items").push(it);
+        if (!groups.has("Items")) groups.set("Items", []);
+        groups.get("Items").push(it);
       }
     }
 
@@ -1807,59 +1571,48 @@
       const inCat = activeItemsLower.has(it.clsLower);
       const inEx = activeExLower.has(it.clsLower);
       const checked = state.selectedItems.has(it.clsLower);
-      const cats = (membership.get(it.clsLower) || []).filter((m) => !active || m.uid !== active._uid);
-
-      const typeBadge = it.customEligible
-        ? `<span class="tag misc" title="Appears under custom right-panel category buttons">${escHtml(it.typeLabel)}</span>`
-        : `<span class="tag" title="Role-restricted in its normal ACE Arsenal tab">${escHtml(it.typeLabel)}</span>`;
-      const modBadge = groupBy !== "mod" ? `<span class="tag">${escHtml(it.mod)}</span>` : "";
-      const btnBadges = it.buttonNames.map((bn) => `<span class="tag accent" title="In existing ACE/mod button">${escHtml(bn)}</span>`).join("");
-      const otherCatBadges = cats.map((c) => `<span class="tag role" title="Also assigned to this category">${escHtml(c.label)}</span>`).join("");
+      const metaText = it.buttonNames[0] || (groupBy !== "type" ? it.typeLabel : "");
 
       return `
         <div class="item-row ${inCat ? "in-cat" : ""} ${inEx ? "in-ex" : ""}">
-          <input type="checkbox" class="item-check" data-cls="${escHtml(it.cls)}" ${checked ? "checked" : ""}>
-          <div class="item-main">
-            <div class="item-title-line">
-              <span class="item-name" title="${escHtml(it.name)}">${escHtml(it.name)}</span>
-              <span class="item-cls" data-copy-cls="${escHtml(it.cls)}" title="Click to copy classname">${escHtml(it.cls)}</span>
-            </div>
-            <div class="item-sub">
-              ${typeBadge}${modBadge}${btnBadges}${otherCatBadges}
-            </div>
+          <input type="checkbox" class="item-check" data-cls="${escHtml(it.cls)}" aria-label="Select ${escHtml(it.cls)}" ${checked ? "checked" : ""}>
+          <div class="item-text">
+            <span class="item-name" title="${escHtml(it.name)}">${escHtml(it.name)}</span>
+            <span class="item-cls" data-copy-cls="${escHtml(it.cls)}" title="Copy classname">${escHtml(it.cls)}</span>
           </div>
-          <div class="item-btns">
-            <button class="btn-toggle ${inCat ? "active-add" : ""}" data-toggle-item="${escHtml(it.cls)}" ${active ? "" : "disabled"} title="${inCat ? "Remove from active category" : "Add to active category"}">${inCat ? "&#10003;" : "+"}</button>
-            <button class="btn-toggle ${inEx ? "active-ex" : ""}" data-toggle-exclude="${escHtml(it.cls)}" ${active ? "" : "disabled"} title="${inEx ? "Remove from exclude list" : "Exclude in active category"}">&#8856;</button>
+          ${metaText ? `<span class="item-meta ${it.customEligible ? "misc" : ""}">${escHtml(metaText)}</span>` : ""}
+          <div class="item-controls">
+            <button class="item-act ${inCat ? "on-add" : ""}" data-toggle-item="${escHtml(it.cls)}" ${active ? "" : "disabled"} aria-label="${inCat ? "Remove from category" : "Add to category"}">${inCat ? "&#10003;" : "+"}</button>
+            <button class="item-act ex-btn ${inEx ? "on-ex" : ""}" data-toggle-exclude="${escHtml(it.cls)}" ${active ? "" : "disabled"} aria-label="${inEx ? "Remove from excluded" : "Exclude item"}">&#8856;</button>
           </div>
         </div>
       `;
     };
 
-    const htmlParts = [];
+    const parts = [];
     for (const [gName, gItems] of sortedGroups) {
       const collapsed = state.collapsedGroups.has(gName);
       const limit = state.groupLimits.get(gName) || GROUP_PAGE_SIZE;
-      const visibleItems = collapsed ? [] : gItems.slice(0, limit);
-      const remaining = gItems.length - visibleItems.length;
+      const visible = collapsed ? [] : gItems.slice(0, limit);
+      const remaining = gItems.length - visible.length;
 
-      htmlParts.push(`
-        <div class="group-block">
-          <div class="group-header" data-toggle-group="${escHtml(gName)}">
-            <span class="group-chevron">${collapsed ? "&#9654;" : "&#9660;"}</span>
-            <span class="group-title">${escHtml(gName)}</span>
+      parts.push(`
+        <div class="group-section">
+          <div class="group-head" data-toggle-group="${escHtml(gName)}">
+            <span class="group-chev">${collapsed ? "&#9654;" : "&#9660;"}</span>
+            <span class="group-name">${escHtml(gName)}</span>
+            <div class="group-actions">
+              ${active ? `<button class="xs quiet" data-add-group="${escHtml(gName)}">+ Add all</button>` : ""}
+              ${active ? `<button class="xs quiet" data-rem-group="${escHtml(gName)}">Remove all</button>` : ""}
+            </div>
             <span class="group-count">${gItems.length.toLocaleString()}</span>
-            ${active ? `<button class="xs success" data-add-group="${escHtml(gName)}" title="Add all ${gItems.length} visible items in this group to active category">+ Add all</button>` : ""}
-            ${active ? `<button class="xs" data-rem-group="${escHtml(gName)}" title="Remove all visible items in this group from active category">- Remove</button>` : ""}
           </div>
           ${collapsed ? "" : `
-            <div class="group-items">
-              ${visibleItems.map(renderRow).join("")}
-            </div>
+            <div>${visible.map(renderRow).join("")}</div>
             ${remaining > 0 ? `
-              <div class="show-more-row">
-                <button class="sm" data-more-group="${escHtml(gName)}">Show more (${remaining.toLocaleString()} remaining in ${escHtml(gName)})</button>
-                <button class="sm ghost" data-all-group="${escHtml(gName)}">Show all ${gItems.length.toLocaleString()}</button>
+              <div class="more-row">
+                <button class="xs" data-more-group="${escHtml(gName)}">Show ${Math.min(remaining, GROUP_PAGE_SIZE)} more</button>
+                <button class="xs quiet" data-all-group="${escHtml(gName)}">Show all ${gItems.length.toLocaleString()}</button>
               </div>
             ` : ""}
           `}
@@ -1867,18 +1620,14 @@
       `);
     }
 
-    // Store current grouped classnames for group batch buttons
     state._renderedGroups = groups;
-    body.innerHTML = htmlParts.join("");
+    body.innerHTML = parts.join("");
   }
 
   function updateBatchBar() {
     const bar = document.getElementById("batchBar");
     const count = state.selectedItems.size;
-    if (count === 0) {
-      bar.classList.add("hidden");
-      return;
-    }
+    if (count === 0) { bar.classList.add("hidden"); return; }
     bar.classList.remove("hidden");
     document.getElementById("batchCountText").textContent = `${count} selected`;
     const hasActive = Boolean(getActiveCategory());
@@ -1892,12 +1641,12 @@
     const cat = getActiveCategory();
     if (!cat) {
       container.innerHTML = `
-        <div class="empty-state">
-          <h3>No Category Selected</h3>
-          <p>Create a category on the left or import an existing <code>acat_main_categories</code> string.</p>
-          <div class="btn-row">
-            <button class="primary" id="btnEdNewCat">+ New Category</button>
-            <button id="btnEdImport">Import SQF String</button>
+        <div class="empty">
+          <h2>No category selected</h2>
+          <p>Create a category or import an existing <code>acat_main_categories</code> string.</p>
+          <div class="empty-actions">
+            <button class="primary" id="btnEdNewCat">+ New category</button>
+            <button id="btnEdImport">Import string</button>
           </div>
         </div>
       `;
@@ -1907,194 +1656,163 @@
     }
 
     const r = res.perCategory.get(cat._uid);
-    const allUsedRoles = new Set(COMMON_ROLES);
-    for (const c of state.categories) {
-      c.roles.forEach((x) => allUsedRoles.add(x));
-      c.excludeRoles.forEach((x) => allUsedRoles.add(x));
-    }
+    const itemLookup = (cls) => state.dataset?.itemByClassLower.get(cls.toLowerCase()) || null;
+    const advOpen = state.advancedOpenByUid.has(cat._uid)
+      ? state.advancedOpenByUid.get(cat._uid)
+      : hasAdvancedValues(cat);
 
-    // Merge default icon presets + icons found in exported buttons
     const iconOptions = [...ICON_PRESETS];
     if (state.dataset) {
       for (const b of state.dataset.buttons) {
         if (b.icon && !iconOptions.some((o) => o.path.toLowerCase() === b.icon.toLowerCase())) {
-          iconOptions.push({ label: `Button: ${b.name}`, path: b.icon });
+          iconOptions.push({ label: b.name, path: b.icon });
         }
       }
     }
 
-    // Button suggestions for fromButtons
-    const buttonSuggestions = [];
-    if (state.dataset) {
-      for (const b of state.dataset.buttons) {
-        buttonSuggestions.push({ label: `${b.name} (${b.items.length})`, value: b.name });
-      }
-    }
-    if (!buttonSuggestions.some((s) => s.value === "$STR_ACE_Medical_Treatment_medicalTab")) {
-      buttonSuggestions.push({ label: "$STR_ACE_Medical_Treatment_medicalTab", value: "$STR_ACE_Medical_Treatment_medicalTab" });
-    }
-
-    const itemLookup = (cls) => state.dataset?.itemByClassLower.get(cls.toLowerCase()) || null;
-    const filterAssigned = state.assignedSearch.trim().toLowerCase();
-    const visibleAssigned = cat.items.filter((cls) => {
-      if (!filterAssigned) return true;
-      const it = itemLookup(cls);
-      return cls.toLowerCase().includes(filterAssigned) || (it && it.nameLower.includes(filterAssigned));
-    });
+    const exportedButtons = state.dataset ? state.dataset.buttons : [];
 
     container.innerHTML = `
-      <div class="form-grid">
-        <div class="field-row">
-          <div class="field">
-            <label for="edName">Category Name <span class="hint">$STR_ supported</span></label>
-            <input id="edName" type="text" value="${escHtml(cat.name)}" placeholder="e.g. Medical - Infantry">
-          </div>
-          <div class="field">
-            <label for="edId">Category ID <span class="hint">optional</span></label>
-            <input id="edId" type="text" value="${escHtml(cat.id)}" placeholder="e.g. medical_infantry">
-          </div>
-        </div>
-
-        <label class="check-field">
-          <input id="edEnabled" type="checkbox" ${cat.enabled ? "checked" : ""}>
-          <span><strong>Enabled</strong> — active in ACE Arsenal (uncheck to disable / override off)</span>
-        </label>
-
+      <div class="editor-wrap">
         <div class="field">
-          <label for="edIcon">Icon (.paa path) <span class="hint">empty = default ACE icon</span></label>
-          <div style="display:flex;gap:6px;">
-            <input id="edIcon" type="text" style="flex:1;font-family:var(--mono);font-size:12px;" value="${escHtml(cat.icon)}" placeholder="\\A3\\ui_f\\data\\igui\\cfg\\actions\\heal_ca.paa">
-            <select id="edIconPreset" style="max-width:150px;" title="Pick a common icon path">
-              <option value="__none__">Presets...</option>
-              ${iconOptions.map((o) => `<option value="${escHtml(o.path)}">${escHtml(o.label)}</option>`).join("")}
-            </select>
-          </div>
+          <label for="edName">Name</label>
+          <input id="edName" type="text" value="${escHtml(cat.name)}" placeholder="Medical - Infantry">
         </div>
 
         <div class="field">
-          <label>Allowed Roles <span class="hint">empty = everyone except Exclude Roles</span></label>
-          <div class="chip-box" id="rolesBox">
-            ${cat.roles.map((rl) => `<span class="chip role">${escHtml(rl)}<button type="button" data-rm-role="${escHtml(rl)}">&times;</button></span>`).join("")}
-            <input id="edRoleInput" type="text" placeholder="Type role + Enter (or comma)...">
-          </div>
-          <div class="quick-picks">
-            ${[...allUsedRoles].map((rl) => {
-              const has = cat.roles.includes(rl);
-              return `<button type="button" class="pick-btn ${has ? "selected" : ""}" data-pick-role="${escHtml(rl)}">${escHtml(rl)}</button>`;
-            }).join("")}
+          <label for="edRoleInput">Roles</label>
+          <div class="chip-box">
+            ${cat.roles.map((rl) => `<span class="chip">${escHtml(rl)}<button type="button" data-rm-role="${escHtml(rl)}" aria-label="Remove ${escHtml(rl)}">&times;</button></span>`).join("")}
+            <input id="edRoleInput" type="text" list="roleSuggestions" placeholder="${cat.roles.length ? "Add role..." : "Everyone"}">
           </div>
         </div>
 
-        <div class="field">
-          <label>Exclude Roles <span class="hint">roles that must NOT see this category</span></label>
-          <div class="chip-box" id="exRolesBox">
-            ${cat.excludeRoles.map((rl) => `<span class="chip exrole">${escHtml(rl)}<button type="button" data-rm-exrole="${escHtml(rl)}">&times;</button></span>`).join("")}
-            <input id="edExRoleInput" type="text" placeholder="e.g. medic + Enter...">
-          </div>
-          <div class="quick-picks">
-            ${[...allUsedRoles].map((rl) => {
-              const has = cat.excludeRoles.includes(rl);
-              return `<button type="button" class="pick-btn ${has ? "selected" : ""}" data-pick-exrole="${escHtml(rl)}">${escHtml(rl)}</button>`;
-            }).join("")}
-          </div>
-        </div>
-
-        <div class="field">
-          <label>From Buttons <span class="hint">pull items from existing ACE/mod buttons</span></label>
-          <div class="chip-box" id="fromButtonsBox">
-            ${cat.fromButtons.map((b) => `<span class="chip btn-chip">${escHtml(b)}<button type="button" data-rm-frombtn="${escHtml(b)}">&times;</button></span>`).join("")}
-            <input id="edFromBtnInput" type="text" placeholder="Button name or $STR_ key + Enter...">
-          </div>
-          <div class="quick-picks">
-            ${buttonSuggestions.map((b) => {
-              const has = cat.fromButtons.some((x) => x.toLowerCase() === b.value.toLowerCase());
-              return `<button type="button" class="pick-btn ${has ? "selected" : ""}" data-pick-frombtn="${escHtml(b.value)}">${escHtml(b.label)}</button>`;
-            }).join("")}
-          </div>
-        </div>
-
-        <label class="check-field">
-          <input id="edOnlyUnclaimed" type="checkbox" ${cat.onlyUnclaimed ? "checked" : ""}>
-          <span><strong>Only unclaimed from buttons</strong> — skip items explicitly listed in other enabled categories</span>
-        </label>
-
-        <!-- Explicit Items -->
-        <div class="field">
-          <label>Explicit Items (${cat.items.length}) <span class="hint">click + in browser or paste below</span></label>
-          <div class="assigned-box">
-            <div class="assigned-head">
-              <input id="edAssignedSearch" type="search" value="${escHtml(state.assignedSearch)}" placeholder="Filter assigned..." style="padding:3px 6px;font-size:11.5px;flex:1;">
-              <button class="xs" id="btnCopyCatItems" ${cat.items.length === 0 ? "disabled" : ""}>Copy list</button>
-              <button class="xs danger" id="btnClearCatItems" ${cat.items.length === 0 ? "disabled" : ""}>Clear</button>
+        <div class="list-section">
+          <div class="list-head">
+            <label>Items (${cat.items.length})</label>
+            <div style="display:flex;gap:4px;">
+              <button class="xs quiet" id="btnCopyCatItems" ${cat.items.length === 0 ? "disabled" : ""}>Copy</button>
+              <button class="xs danger-text" id="btnClearCatItems" ${cat.items.length === 0 ? "disabled" : ""}>Clear</button>
             </div>
-            <div class="assigned-list">
-              ${visibleAssigned.length === 0
-                ? `<div style="padding:12px;text-align:center;color:var(--text-dim);font-size:12px;">${cat.items.length === 0 ? "No explicit items assigned yet." : "No assigned items match filter."}</div>`
-                : visibleAssigned.map((cls) => {
+          </div>
+          <div class="list-box">
+            <div class="list-scroll">
+              ${cat.items.length === 0
+                ? `<div class="list-empty">No items assigned.</div>`
+                : cat.items.map((cls) => {
                     const it = itemLookup(cls);
                     const unknown = state.dataset && !it;
                     return `
-                      <div class="assigned-row ${unknown ? "unknown" : ""}">
-                        <span class="cls" title="${unknown ? "Not found in loaded modlist" : escHtml(cls)}">${escHtml(cls)}</span>
-                        <span class="lbl">${it ? escHtml(it.name) : (unknown ? "not in modlist" : "")}</span>
-                        <button class="ghost xs" data-rm-item="${escHtml(cls)}" title="Remove">&times;</button>
+                      <div class="list-row ${unknown ? "unknown" : ""}">
+                        <span class="cls" title="${escHtml(cls)}">${escHtml(cls)}</span>
+                        <span class="lbl">${it ? escHtml(it.name) : (unknown ? "missing" : "")}</span>
+                        <button class="icon-btn" data-rm-item="${escHtml(cls)}" aria-label="Remove ${escHtml(cls)}">&times;</button>
                       </div>
                     `;
                   }).join("")
               }
             </div>
-            <div class="paste-mini">
-              <input id="edPasteItems" type="text" placeholder="Paste classnames (comma, space, or ['A','B']) + Enter">
-              <button class="xs primary" id="btnPasteItems">Add</button>
+            <div class="paste-row">
+              <input id="edPasteItems" type="text" placeholder="Paste classnames" aria-label="Paste classnames">
+              <button class="xs" id="btnPasteItems">Add</button>
             </div>
           </div>
         </div>
 
-        <!-- Excluded Items -->
-        <div class="field">
-          <label>Exclude Items (${cat.exclude.length}) <span class="hint">useful with From Buttons</span></label>
-          <div class="assigned-box">
-            <div class="assigned-head">
-              <span style="font-size:11.5px;color:var(--text-muted);">Excluded classnames</span>
-              <button class="xs danger" id="btnClearCatExclude" ${cat.exclude.length === 0 ? "disabled" : ""}>Clear</button>
+        <details class="advanced" id="edAdvanced" ${advOpen ? "open" : ""}>
+          <summary>
+            <span>Advanced options</span>
+            <span style="font-size:11px;color:var(--text-dim);">${advOpen ? "Hide" : "ID, icon, buttons, exclusions"}</span>
+          </summary>
+          <div class="adv-body">
+            <div class="field-row">
+              <div class="field">
+                <label for="edId">Category ID</label>
+                <input id="edId" type="text" value="${escHtml(cat.id)}" placeholder="medical_infantry">
+              </div>
+              <div class="field">
+                <label for="edIconPreset">Icon preset</label>
+                <select id="edIconPreset">
+                  <option value="__none__">Choose...</option>
+                  ${iconOptions.map((o) => `<option value="${escHtml(o.path)}">${escHtml(o.label)}</option>`).join("")}
+                </select>
+              </div>
             </div>
-            <div class="assigned-list" style="max-height:130px;">
-              ${cat.exclude.length === 0
-                ? `<div style="padding:10px;text-align:center;color:var(--text-dim);font-size:12px;">No excluded items. Click &#8856; on items in the browser or paste below.</div>`
-                : cat.exclude.map((cls) => {
-                    const it = itemLookup(cls);
-                    return `
-                      <div class="assigned-row">
-                        <span class="cls">${escHtml(cls)}</span>
-                        <span class="lbl">${it ? escHtml(it.name) : ""}</span>
-                        <button class="ghost xs" data-rm-exclude="${escHtml(cls)}" title="Remove">&times;</button>
-                      </div>
-                    `;
-                  }).join("")
-              }
-            </div>
-            <div class="paste-mini">
-              <input id="edPasteExclude" type="text" placeholder="Paste classnames to exclude + Enter">
-              <button class="xs danger" id="btnPasteExclude">Exclude</button>
-            </div>
-          </div>
-        </div>
 
-        <!-- Effective Preview -->
-        <div class="preview-box">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong>Effective Resolved Preview</strong>
-            <span class="tag ${r.usesSlot ? "misc" : ""}">${r.usesSlot ? "Creates Custom Button" : (cat.enabled ? "Normal Tabs Only" : "Disabled")}</span>
+            <div class="field">
+              <label for="edIcon">Icon path (.paa)</label>
+              <input id="edIcon" type="text" style="font-family:var(--mono);font-size:12px;" value="${escHtml(cat.icon)}" placeholder="\\A3\\ui_f\\data\\igui\\cfg\\actions\\heal_ca.paa">
+            </div>
+
+            <div class="field">
+              <label for="edExRoleInput">Exclude roles</label>
+              <div class="chip-box">
+                ${cat.excludeRoles.map((rl) => `<span class="chip ex">${escHtml(rl)}<button type="button" data-rm-exrole="${escHtml(rl)}" aria-label="Remove ${escHtml(rl)}">&times;</button></span>`).join("")}
+                <input id="edExRoleInput" type="text" list="roleSuggestions" placeholder="medic">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="edFromBtnInput">From buttons</label>
+              <div class="chip-box">
+                ${cat.fromButtons.map((b) => `<span class="chip">${escHtml(b)}<button type="button" data-rm-frombtn="${escHtml(b)}" aria-label="Remove ${escHtml(b)}">&times;</button></span>`).join("")}
+                <input id="edFromBtnInput" type="text" placeholder="Medical Items or $STR_...">
+              </div>
+              ${exportedButtons.length > 0 ? `
+                <div class="btn-picks">
+                  ${exportedButtons.map((b) => {
+                    const has = cat.fromButtons.some((x) => x.toLowerCase() === b.name.toLowerCase());
+                    return `<button type="button" class="pick-btn ${has ? "selected" : ""}" data-pick-frombtn="${escHtml(b.name)}">${escHtml(b.name)} (${b.items.length})</button>`;
+                  }).join("")}
+                </div>
+              ` : ""}
+            </div>
+
+            <label class="check-line">
+              <input id="edOnlyUnclaimed" type="checkbox" ${cat.onlyUnclaimed ? "checked" : ""}>
+              <span>Only unclaimed from buttons</span>
+            </label>
+
+            <label class="check-line">
+              <input id="edEnabled" type="checkbox" ${cat.enabled ? "checked" : ""}>
+              <span>Enabled</span>
+            </label>
+
+            <div class="list-section">
+              <div class="list-head">
+                <label>Excluded items (${cat.exclude.length})</label>
+                <button class="xs danger-text" id="btnClearCatExclude" ${cat.exclude.length === 0 ? "disabled" : ""}>Clear</button>
+              </div>
+              <div class="list-box">
+                <div class="list-scroll" style="max-height:120px;">
+                  ${cat.exclude.length === 0
+                    ? `<div class="list-empty">None.</div>`
+                    : cat.exclude.map((cls) => {
+                        const it = itemLookup(cls);
+                        return `
+                          <div class="list-row">
+                            <span class="cls">${escHtml(cls)}</span>
+                            <span class="lbl">${it ? escHtml(it.name) : ""}</span>
+                            <button class="icon-btn" data-rm-exclude="${escHtml(cls)}" aria-label="Remove ${escHtml(cls)}">&times;</button>
+                          </div>
+                        `;
+                      }).join("")
+                  }
+                </div>
+                <div class="paste-row">
+                  <input id="edPasteExclude" type="text" placeholder="Paste classnames" aria-label="Exclude classnames">
+                  <button class="xs" id="btnPasteExclude">Exclude</button>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="preview-stats">
-            <span>Total: <strong style="color:var(--text);">${r.resolved.length}</strong></span>
-            <span>Explicit: <strong>${r.explicit.length}</strong></span>
-            ${cat.fromButtons.length > 0 ? `<span>From buttons: <strong>+${r.pulled.length}</strong></span>` : ""}
-            ${cat.exclude.length > 0 ? `<span>Excluded: <strong>${cat.exclude.length}</strong></span>` : ""}
-            ${state.dataset ? `<span>Misc (button-eligible): <strong>${r.customTabCount}</strong></span>` : ""}
-            ${r.unknown.length > 0 ? `<span style="color:var(--accent);">Unknown in modlist: <strong>${r.unknown.length}</strong></span>` : ""}
+        </details>
+
+        ${cat.fromButtons.length > 0 || r.unknown.length > 0 ? `
+          <div class="resolved-line">
+            Resolved: <strong>${r.resolved.length}</strong> items${cat.fromButtons.length ? ` (${r.explicit.length} explicit, +${r.pulled.length} from buttons)` : ""}${r.unknown.length ? `, ${r.unknown.length} not in modlist` : ""}
           </div>
-        </div>
+        ` : ""}
       </div>
     `;
 
@@ -2104,39 +1822,25 @@
   function bindEditorEvents(cat) {
     const byId = (id) => document.getElementById(id);
 
-    byId("edName").addEventListener("input", (e) => {
-      cat.name = e.target.value;
-      saveState();
-      updateSidebarAndOutputQuietly();
+    byId("edAdvanced").addEventListener("toggle", (e) => {
+      state.advancedOpenByUid.set(cat._uid, e.target.open);
+      const hint = e.target.querySelector("summary span:last-child");
+      if (hint) hint.textContent = e.target.open ? "Hide" : "ID, icon, buttons, exclusions";
     });
-    byId("edId").addEventListener("input", (e) => {
-      cat.id = e.target.value;
-      saveState();
-      updateSidebarAndOutputQuietly();
-    });
-    byId("edIcon").addEventListener("input", (e) => {
-      cat.icon = e.target.value;
-      saveState();
-      updateSidebarAndOutputQuietly();
-    });
+
+    byId("edName").addEventListener("input", (e) => { cat.name = e.target.value; saveState(); updateQuietly(); });
+    byId("edId").addEventListener("input", (e) => { cat.id = e.target.value; saveState(); updateQuietly(); });
+    byId("edIcon").addEventListener("input", (e) => { cat.icon = e.target.value; saveState(); updateQuietly(); });
     byId("edIconPreset").addEventListener("change", (e) => {
       if (e.target.value === "__none__") return;
       cat.icon = e.target.value;
       byId("edIcon").value = cat.icon;
       e.target.value = "__none__";
-      saveState();
-      updateSidebarAndOutputQuietly();
+      saveState(); updateQuietly();
     });
-    byId("edEnabled").addEventListener("change", (e) => {
-      cat.enabled = e.target.checked;
-      renderAll();
-    });
-    byId("edOnlyUnclaimed").addEventListener("change", (e) => {
-      cat.onlyUnclaimed = e.target.checked;
-      renderAll();
-    });
+    byId("edEnabled").addEventListener("change", (e) => { cat.enabled = e.target.checked; renderAll(); });
+    byId("edOnlyUnclaimed").addEventListener("change", (e) => { cat.onlyUnclaimed = e.target.checked; renderAll(); });
 
-    // Role inputs
     const commitRole = (inputEl, field) => {
       const vals = parseAcatList(inputEl.value, false).map((r) => r.toLowerCase());
       if (vals.length === 0) return;
@@ -2145,18 +1849,13 @@
       renderAll();
     };
     const roleInput = byId("edRoleInput");
-    roleInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === ",") { e.preventDefault(); commitRole(roleInput, "roles"); }
-    });
+    roleInput.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === ",") { e.preventDefault(); commitRole(roleInput, "roles"); } });
     roleInput.addEventListener("blur", () => commitRole(roleInput, "roles"));
 
     const exRoleInput = byId("edExRoleInput");
-    exRoleInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === ",") { e.preventDefault(); commitRole(exRoleInput, "excludeRoles"); }
-    });
+    exRoleInput.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === ",") { e.preventDefault(); commitRole(exRoleInput, "excludeRoles"); } });
     exRoleInput.addEventListener("blur", () => commitRole(exRoleInput, "excludeRoles"));
 
-    // FromButtons input
     const fromBtnInput = byId("edFromBtnInput");
     const commitFromBtn = () => {
       const vals = parseAcatList(fromBtnInput.value, true);
@@ -2165,234 +1864,147 @@
       fromBtnInput.value = "";
       renderAll();
     };
-    fromBtnInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === ",") { e.preventDefault(); commitFromBtn(); }
-    });
+    fromBtnInput.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === ",") { e.preventDefault(); commitFromBtn(); } });
     fromBtnInput.addEventListener("blur", () => commitFromBtn());
 
-    // Assigned search
-    byId("edAssignedSearch").addEventListener("input", (e) => {
-      state.assignedSearch = e.target.value;
-      renderCategoryEditor(cachedResolution);
-      const el = document.getElementById("edAssignedSearch");
-      if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
-    });
-
-    // Paste explicit items
     const addPasted = (inputEl, field) => {
       const vals = parseAcatList(inputEl.value, false);
       if (vals.length === 0) return;
-      // Preserve canonical config case from dataset when available
       const normalized = vals.map((v) => state.dataset?.itemByClassLower.get(v.toLowerCase())?.cls || v);
       cat[field] = dedupeCaseInsensitive([...cat[field], ...normalized]);
       inputEl.value = "";
       renderAll();
-      showToast(`Added ${normalized.length} classname(s)`);
     };
     byId("btnPasteItems").addEventListener("click", () => addPasted(byId("edPasteItems"), "items"));
-    byId("edPasteItems").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") { e.preventDefault(); addPasted(byId("edPasteItems"), "items"); }
-    });
-
+    byId("edPasteItems").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); addPasted(byId("edPasteItems"), "items"); } });
     byId("btnPasteExclude").addEventListener("click", () => addPasted(byId("edPasteExclude"), "exclude"));
-    byId("edPasteExclude").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") { e.preventDefault(); addPasted(byId("edPasteExclude"), "exclude"); }
-    });
+    byId("edPasteExclude").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); addPasted(byId("edPasteExclude"), "exclude"); } });
 
-    byId("btnCopyCatItems").addEventListener("click", () => copyText(cat.items.join(", "), "Copied item classnames"));
-    byId("btnClearCatItems").addEventListener("click", () => {
-      cat.items = [];
-      renderAll();
-    });
-    byId("btnClearCatExclude").addEventListener("click", () => {
-      cat.exclude = [];
-      renderAll();
-    });
+    byId("btnCopyCatItems").addEventListener("click", () => copyText(cat.items.join(", "), "Copied items"));
+    byId("btnClearCatItems").addEventListener("click", () => { cat.items = []; renderAll(); });
+    byId("btnClearCatExclude").addEventListener("click", () => { cat.exclude = []; renderAll(); });
 
-    // Delegated chip / pick / remove clicks inside editor
-    const ed = document.getElementById("tabEditor");
-    ed.onclick = (e) => {
+    document.getElementById("tabEditor").onclick = (e) => {
       const rmRole = e.target.closest("[data-rm-role]");
-      if (rmRole) {
-        cat.roles = cat.roles.filter((x) => x !== rmRole.dataset.rmRole);
-        renderAll(); return;
-      }
+      if (rmRole) { cat.roles = cat.roles.filter((x) => x !== rmRole.dataset.rmRole); renderAll(); return; }
       const rmExRole = e.target.closest("[data-rm-exrole]");
-      if (rmExRole) {
-        cat.excludeRoles = cat.excludeRoles.filter((x) => x !== rmExRole.dataset.rmExrole);
-        renderAll(); return;
-      }
-      const pickRole = e.target.closest("[data-pick-role]");
-      if (pickRole) {
-        const rl = pickRole.dataset.pickRole;
-        cat.roles = cat.roles.includes(rl) ? cat.roles.filter((x) => x !== rl) : [...cat.roles, rl];
-        renderAll(); return;
-      }
-      const pickExRole = e.target.closest("[data-pick-exrole]");
-      if (pickExRole) {
-        const rl = pickExRole.dataset.pickExrole;
-        cat.excludeRoles = cat.excludeRoles.includes(rl) ? cat.excludeRoles.filter((x) => x !== rl) : [...cat.excludeRoles, rl];
-        renderAll(); return;
-      }
+      if (rmExRole) { cat.excludeRoles = cat.excludeRoles.filter((x) => x !== rmExRole.dataset.rmExrole); renderAll(); return; }
       const rmFromBtn = e.target.closest("[data-rm-frombtn]");
-      if (rmFromBtn) {
-        cat.fromButtons = cat.fromButtons.filter((x) => x !== rmFromBtn.dataset.rmFrombtn);
-        renderAll(); return;
-      }
+      if (rmFromBtn) { cat.fromButtons = cat.fromButtons.filter((x) => x !== rmFromBtn.dataset.rmFrombtn); renderAll(); return; }
       const pickFromBtn = e.target.closest("[data-pick-frombtn]");
       if (pickFromBtn) {
         const val = pickFromBtn.dataset.pickFrombtn;
         const exists = cat.fromButtons.some((x) => x.toLowerCase() === val.toLowerCase());
-        cat.fromButtons = exists
-          ? cat.fromButtons.filter((x) => x.toLowerCase() !== val.toLowerCase())
-          : [...cat.fromButtons, val];
+        cat.fromButtons = exists ? cat.fromButtons.filter((x) => x.toLowerCase() !== val.toLowerCase()) : [...cat.fromButtons, val];
         renderAll(); return;
       }
       const rmItem = e.target.closest("[data-rm-item]");
-      if (rmItem) {
-        const k = rmItem.dataset.rmItem.toLowerCase();
-        cat.items = cat.items.filter((x) => x.toLowerCase() !== k);
-        renderAll(); return;
-      }
+      if (rmItem) { cat.items = cat.items.filter((x) => x.toLowerCase() !== rmItem.dataset.rmItem.toLowerCase()); renderAll(); return; }
       const rmEx = e.target.closest("[data-rm-exclude]");
-      if (rmEx) {
-        const k = rmEx.dataset.rmExclude.toLowerCase();
-        cat.exclude = cat.exclude.filter((x) => x.toLowerCase() !== k);
-        renderAll(); return;
-      }
+      if (rmEx) { cat.exclude = cat.exclude.filter((x) => x.toLowerCase() !== rmEx.dataset.rmExclude.toLowerCase()); renderAll(); return; }
     };
   }
 
-  function updateSidebarAndOutputQuietly() {
+  function updateQuietly() {
     cachedResolution = computeResolution(state.categories, state.dataset);
     cachedSerialized = serializeCategories(state.categories, state.formatMode);
-    const validation = validateAll(cachedResolution, cachedSerialized);
+    const v = validateAll(cachedResolution, cachedSerialized);
     renderCategoryList(cachedResolution);
-    renderSlotMeter(cachedResolution);
-    renderValidationPill(validation);
-    const active = getActiveCategory();
-    const activeHint = document.getElementById("activeCatHint");
-    if (activeHint && active) {
-      activeHint.innerHTML = `Target: <strong style="color:var(--accent);">${escHtml(active.name || active.id || "Unnamed")}</strong>`;
-    }
+    renderSlotFooter(cachedResolution);
+    renderValidationFlag(v);
   }
 
-  function renderOutputPanel(res, ser, validation) {
+  function renderOutputPanel(ser, validation) {
     const container = document.getElementById("tabOutput");
-    let vClass = "ok";
-    let vTitle = "Valid SQF simple array (round-trip verified).";
-    if (validation.errors.length > 0) {
-      vClass = "err";
-      vTitle = "Validation errors found:";
-    } else if (validation.warnings.length > 0) {
-      vClass = "warn";
-      vTitle = "Valid SQF simple array, with notices:";
-    }
-
-    const vList = [...validation.errors, ...validation.warnings];
+    const issues = [...validation.errors, ...validation.warnings];
+    const noticeClass = validation.errors.length > 0 ? "err" : "warn";
 
     container.innerHTML = `
-      <div class="output-section">
+      <div class="output-wrap">
         <div class="field">
-          <label for="selFormatMode">Output Format</label>
+          <label for="selFormatMode">Format</label>
           <select id="selFormatMode">
-            <option value="auto" ${state.formatMode === "auto" ? "selected" : ""}>Auto (Compact when possible, Key-Value when needed)</option>
-            <option value="kv" ${state.formatMode === "kv" ? "selected" : ""}>Always Key-Value Pairs (full explicit schema)</option>
-            <option value="compact" ${state.formatMode === "compact" ? "selected" : ""}>Compact Positional where supported</option>
+            <option value="auto" ${state.formatMode === "auto" ? "selected" : ""}>Auto (compact when possible)</option>
+            <option value="kv" ${state.formatMode === "kv" ? "selected" : ""}>Key-value pairs</option>
+            <option value="compact" ${state.formatMode === "compact" ? "selected" : ""}>Compact positional</option>
           </select>
         </div>
 
-        <div class="validation-box ${vClass}">
-          <strong>${escHtml(vTitle)}</strong>
-          ${vList.length > 0 ? `<ul>${vList.map((m) => `<li>${escHtml(m)}</li>`).join("")}</ul>` : ""}
-        </div>
+        ${issues.length > 0 ? `
+          <div class="notice ${noticeClass}">
+            <ul>${issues.map((m) => `<li>${escHtml(m)}</li>`).join("")}</ul>
+          </div>
+        ` : ""}
 
-        <div class="output-card">
-          <div class="output-card-head">
-            <div>
-              <strong>CBA Addon Options (Single-Line)</strong>
-              <span style="font-size:11px;color:var(--text-muted);margin-left:6px;font-family:var(--mono);">${ser.singleLine.length.toLocaleString()} chars</span>
-            </div>
+        <div class="output-block">
+          <div class="output-head">
+            <label for="outSingle">CBA Addon Options</label>
             <button class="xs primary" id="btnCopyOutSingle">Copy</button>
           </div>
           <textarea id="outSingle" class="wrap" readonly>${escHtml(ser.singleLine)}</textarea>
         </div>
 
-        <div class="output-card">
-          <div class="output-card-head">
-            <strong>cba_settings.sqf (Formatted)</strong>
-            <div style="display:flex;gap:5px;">
-              <button class="xs" id="btnDownloadSqf">Download .sqf</button>
+        <div class="output-block">
+          <div class="output-head">
+            <label for="outSqf">cba_settings.sqf</label>
+            <div style="display:flex;gap:6px;">
+              <button class="xs" id="btnDownloadSqf">Download</button>
               <button class="xs primary" id="btnCopyOutSqf">Copy</button>
             </div>
           </div>
           <textarea id="outSqf" class="tall" readonly>${escHtml(ser.cbaSettings)}</textarea>
         </div>
 
-        <div class="output-card">
-          <div class="output-card-head">
-            <strong>Mission description.ext (class ACAT_Categories)</strong>
+        <div class="output-block">
+          <div class="output-head">
+            <label for="outExt">description.ext</label>
             <button class="xs" id="btnCopyOutExt">Copy</button>
           </div>
-          <textarea id="outExt" readonly style="min-height:130px;">${escHtml(ser.descriptionExt)}</textarea>
+          <textarea id="outExt" readonly style="min-height:120px;">${escHtml(ser.descriptionExt)}</textarea>
         </div>
       </div>
     `;
 
-    document.getElementById("selFormatMode").addEventListener("change", (e) => {
-      state.formatMode = e.target.value;
-      renderAll();
-    });
-    document.getElementById("btnCopyOutSingle").addEventListener("click", () => copyText(ser.singleLine, "Copied CBA Addon Options string"));
-    document.getElementById("btnCopyOutSqf").addEventListener("click", () => copyText(ser.cbaSettings, "Copied cba_settings.sqf snippet"));
-    document.getElementById("btnCopyOutExt").addEventListener("click", () => copyText(ser.descriptionExt, "Copied description.ext class"));
+    document.getElementById("selFormatMode").addEventListener("change", (e) => { state.formatMode = e.target.value; renderAll(); });
+    document.getElementById("btnCopyOutSingle").addEventListener("click", () => copyText(ser.singleLine, "Copied CBA string"));
+    document.getElementById("btnCopyOutSqf").addEventListener("click", () => copyText(ser.cbaSettings, "Copied cba_settings.sqf"));
+    document.getElementById("btnCopyOutExt").addEventListener("click", () => copyText(ser.descriptionExt, "Copied description.ext"));
     document.getElementById("btnDownloadSqf").addEventListener("click", () => {
       const blob = new Blob([ser.cbaSettings + "\n"], { type: "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = "cba_settings_acat.sqf";
-      a.click();
+      a.href = url; a.download = "cba_settings_acat.sqf"; a.click();
       URL.revokeObjectURL(url);
-      showToast("Downloaded cba_settings_acat.sqf");
     });
   }
 
   // =========================================================================
-  // Actions
+  // Actions & Events
   // =========================================================================
   function addCategory(overrides = {}) {
-    const cat = makeCategory({
-      name: `Category ${state.categories.length + 1}`,
-      ...overrides
-    });
+    const cat = makeCategory({ name: `Category ${state.categories.length + 1}`, ...overrides });
     state.categories.push(cat);
     state.selectedCatUid = cat._uid;
     state.rightTab = "editor";
-    syncRightTabButtons();
+    syncRightTabs();
     renderAll();
   }
 
-  function applyDataset(dataset, label, alsoImportEmbedded = false) {
+  function applyDataset(dataset, alsoImportEmbedded = false) {
     state.dataset = dataset;
-    state.datasetLabel = label;
     state.collapsedGroups.clear();
     state.groupLimits.clear();
     state.selectedItems.clear();
     populateFilterDropdowns();
 
-    if (alsoImportEmbedded && dataset.currentCategories && dataset.currentCategories.trim()) {
+    if (alsoImportEmbedded && dataset.currentCategories.trim()) {
       const res = importCategoriesString(dataset.currentCategories);
       if (res.ok) {
         state.categories = res.categories;
         state.selectedCatUid = state.categories[0]?._uid || null;
       }
     }
-
-    if (state.categories.length === 0) {
-      addCategory({ name: "Custom Category 1" });
-      return;
-    }
+    if (state.categories.length === 0) { addCategory({ name: "Category 1" }); return; }
     renderAll();
   }
 
@@ -2402,35 +2014,30 @@
     if (state.categories.length === 0) {
       state.categories = [
         makeCategory({
-          id: "medical_infantry",
-          name: "Medical - Infantry",
+          id: "medical_infantry", name: "Medical - Infantry",
           icon: "\\A3\\ui_f\\data\\igui\\cfg\\actions\\heal_ca.paa",
-          roles: [],
-          excludeRoles: ["medic"],
+          roles: [], excludeRoles: ["medic"],
           items: ["ACE_fieldDressing", "ACE_tourniquet", "ACE_morphine"]
         }),
         makeCategory({
-          id: "medical_medic",
-          name: "Medical - Medic",
+          id: "medical_medic", name: "Medical - Medic",
           icon: "\\z\\ace\\addons\\medical_gui\\data\\categories\\advanced_treatment.paa",
-          roles: ["medic"],
-          fromButtons: ["Medical Items"],
+          roles: ["medic"], fromButtons: ["Medical Items"],
           exclude: ["ACE_WaterBottle", "ACE_WaterBottle_Half"]
         }),
         makeCategory({
-          name: "Sniper",
-          roles: ["sniper"],
+          name: "Sniper", roles: ["sniper"],
           items: ["ACE_ATragMX", "ACE_Kestrel4500", "ACE_RangeCard"]
         })
       ];
       state.selectedCatUid = state.categories[0]._uid;
     }
-    applyDataset(res.dataset, "Demo");
+    applyDataset(res.dataset);
     closeModal("modlistModal");
-    showToast(`Loaded demo dataset (${res.dataset.items.length} items)`);
+    showToast(`Loaded ${res.dataset.items.length} sample items`);
   }
 
-  function syncRightTabButtons() {
+  function syncRightTabs() {
     document.getElementById("tabBtnEditor").classList.toggle("active", state.rightTab === "editor");
     document.getElementById("tabBtnOutput").classList.toggle("active", state.rightTab === "output");
     document.getElementById("tabEditor").classList.toggle("hidden", state.rightTab !== "editor");
@@ -2442,19 +2049,11 @@
     if (!cat) return;
     const k = cls.toLowerCase();
     const exists = cat[field].some((x) => x.toLowerCase() === k);
-    if (exists) {
-      cat[field] = cat[field].filter((x) => x.toLowerCase() !== k);
-    } else {
-      cat[field] = [...cat[field], cls];
-    }
+    cat[field] = exists ? cat[field].filter((x) => x.toLowerCase() !== k) : [...cat[field], cls];
     renderAll();
   }
 
-  // =========================================================================
-  // Global Event Wiring
-  // =========================================================================
   function initEvents() {
-    // Top bar
     document.getElementById("btnOpenModlistModal").addEventListener("click", () => {
       document.getElementById("modlistParseMsg").textContent = "";
       openModal("modlistModal");
@@ -2464,32 +2063,21 @@
       openModal("importSqfModal");
     });
     document.getElementById("btnQuickCopySingle").addEventListener("click", () => {
-      const ser = serializeCategories(state.categories, state.formatMode);
-      copyText(ser.singleLine, "Copied CBA Addon Options string");
-    });
-    document.getElementById("btnQuickCopySqf").addEventListener("click", () => {
-      const ser = serializeCategories(state.categories, state.formatMode);
-      copyText(ser.cbaSettings, "Copied cba_settings.sqf snippet");
+      copyText(serializeCategories(state.categories, state.formatMode).singleLine, "Copied CBA string");
     });
     document.getElementById("btnResetAll").addEventListener("click", () => {
       if (state.categories.length === 0 || confirm("Clear all categories?")) {
-        state.categories = [];
-        state.selectedCatUid = null;
-        renderAll();
-        showToast("Cleared all categories");
+        state.categories = []; state.selectedCatUid = null; renderAll();
       }
     });
 
-    // Left pane
     document.getElementById("btnAddCategory").addEventListener("click", () => addCategory());
     document.getElementById("catList").addEventListener("click", (e) => {
       const moveBtn = e.target.closest("[data-move-cat]");
       if (moveBtn) {
         e.stopPropagation();
-        const uid = moveBtn.dataset.moveCat;
-        const dir = Number(moveBtn.dataset.dir);
-        const idx = state.categories.findIndex((c) => c._uid === uid);
-        const next = idx + dir;
+        const idx = state.categories.findIndex((c) => c._uid === moveBtn.dataset.moveCat);
+        const next = idx + Number(moveBtn.dataset.dir);
         if (idx >= 0 && next >= 0 && next < state.categories.length) {
           const [item] = state.categories.splice(idx, 1);
           state.categories.splice(next, 0, item);
@@ -2501,14 +2089,7 @@
       if (dupBtn) {
         e.stopPropagation();
         const src = state.categories.find((c) => c._uid === dupBtn.dataset.dupCat);
-        if (src) {
-          addCategory({
-            ...src,
-            _uid: nextUid(),
-            id: src.id ? src.id + "_copy" : "",
-            name: (src.name || "Category") + " (Copy)"
-          });
-        }
+        if (src) addCategory({ ...src, _uid: nextUid(), id: src.id ? src.id + "_copy" : "", name: (src.name || "Category") + " (copy)" });
         return;
       }
       const delBtn = e.target.closest("[data-del-cat]");
@@ -2518,35 +2099,32 @@
         const idx = state.categories.findIndex((c) => c._uid === uid);
         if (idx >= 0) {
           state.categories.splice(idx, 1);
-          if (state.selectedCatUid === uid) {
-            state.selectedCatUid = state.categories[Math.min(idx, state.categories.length - 1)]?._uid || null;
-          }
+          if (state.selectedCatUid === uid) state.selectedCatUid = state.categories[Math.min(idx, state.categories.length - 1)]?._uid || null;
           renderAll();
         }
         return;
       }
-      const card = e.target.closest("[data-cat-uid]");
-      if (card) {
-        state.selectedCatUid = card.dataset.catUid;
-        state.assignedSearch = "";
-        renderAll();
-      }
+      const row = e.target.closest("[data-cat-uid]");
+      if (row) { state.selectedCatUid = row.dataset.catUid; renderAll(); }
     });
 
-    // Right pane tabs
     document.getElementById("tabBtnEditor").addEventListener("click", () => {
-      state.rightTab = "editor";
-      syncRightTabButtons();
-      renderCategoryEditor(cachedResolution);
+      state.rightTab = "editor"; syncRightTabs(); renderCategoryEditor(cachedResolution);
     });
     document.getElementById("tabBtnOutput").addEventListener("click", () => {
-      state.rightTab = "output";
-      syncRightTabButtons();
-      const validation = validateAll(cachedResolution, cachedSerialized);
-      renderOutputPanel(cachedResolution, cachedSerialized, validation);
+      state.rightTab = "output"; syncRightTabs();
+      renderOutputPanel(cachedSerialized, validateAll(cachedResolution, cachedSerialized));
     });
 
-    // Center pane filters
+    const moreBtn = document.getElementById("btnToggleMoreFilters");
+    const moreRow = document.getElementById("moreFiltersRow");
+    moreBtn.addEventListener("click", () => {
+      state.showMoreFilters = !state.showMoreFilters;
+      moreRow.classList.toggle("hidden", !state.showMoreFilters);
+      moreBtn.classList.toggle("active", state.showMoreFilters);
+      moreBtn.setAttribute("aria-expanded", String(state.showMoreFilters));
+    });
+
     let searchDebounce = null;
     const searchInput = document.getElementById("searchInput");
     const clearSearchBtn = document.getElementById("btnClearSearch");
@@ -2560,32 +2138,19 @@
       }, 90);
     });
     clearSearchBtn.addEventListener("click", () => {
-      searchInput.value = "";
-      clearSearchBtn.classList.add("hidden");
-      state.filters.query = "";
-      state.groupLimits.clear();
+      searchInput.value = ""; clearSearchBtn.classList.add("hidden");
+      state.filters.query = ""; state.groupLimits.clear();
       renderItemBrowser(cachedResolution);
     });
 
-    for (const [id, key] of [
-      ["filterMod", "mod"],
-      ["filterType", "type"],
-      ["filterAssign", "assign"],
-      ["filterButton", "button"],
-      ["groupBy", "groupBy"],
-      ["sortBy", "sortBy"]
-    ]) {
+    for (const [id, key] of [["filterMod", "mod"], ["filterType", "type"], ["filterAssign", "assign"], ["filterButton", "button"], ["groupBy", "groupBy"], ["sortBy", "sortBy"]]) {
       document.getElementById(id).addEventListener("change", (e) => {
-        state.filters[key] = e.target.value;
-        state.groupLimits.clear();
+        state.filters[key] = e.target.value; state.groupLimits.clear();
         renderItemBrowser(cachedResolution);
       });
     }
 
-    document.getElementById("btnExpandAll").addEventListener("click", () => {
-      state.collapsedGroups.clear();
-      renderItemBrowser(cachedResolution);
-    });
+    document.getElementById("btnExpandAll").addEventListener("click", () => { state.collapsedGroups.clear(); renderItemBrowser(cachedResolution); });
     document.getElementById("btnCollapseAll").addEventListener("click", () => {
       if (state._renderedGroups) {
         for (const k of state._renderedGroups.keys()) state.collapsedGroups.add(k);
@@ -2593,7 +2158,6 @@
       }
     });
 
-    // Item browser clicks
     document.getElementById("itemBrowserBody").addEventListener("click", (e) => {
       const addGrp = e.target.closest("[data-add-group]");
       if (addGrp) {
@@ -2602,8 +2166,7 @@
         const items = state._renderedGroups?.get(addGrp.dataset.addGroup) || [];
         if (cat && items.length > 0) {
           cat.items = dedupeCaseInsensitive([...cat.items, ...items.map((x) => x.cls)]);
-          renderAll();
-          showToast(`Added ${items.length} item(s) to ${cat.name}`);
+          renderAll(); showToast(`Added ${items.length} items`);
         }
         return;
       }
@@ -2616,258 +2179,186 @@
           const drop = new Set(items.map((x) => x.clsLower));
           cat.items = cat.items.filter((x) => !drop.has(x.toLowerCase()));
           renderAll();
-          showToast(`Removed matching items from ${cat.name}`);
         }
         return;
       }
       const togGrp = e.target.closest("[data-toggle-group]");
       if (togGrp) {
         const g = togGrp.dataset.toggleGroup;
-        if (state.collapsedGroups.has(g)) state.collapsedGroups.delete(g);
-        else state.collapsedGroups.add(g);
-        renderItemBrowser(cachedResolution);
-        return;
+        if (state.collapsedGroups.has(g)) state.collapsedGroups.delete(g); else state.collapsedGroups.add(g);
+        renderItemBrowser(cachedResolution); return;
       }
       const moreGrp = e.target.closest("[data-more-group]");
       if (moreGrp) {
         const g = moreGrp.dataset.moreGroup;
         state.groupLimits.set(g, (state.groupLimits.get(g) || GROUP_PAGE_SIZE) + GROUP_PAGE_SIZE);
-        renderItemBrowser(cachedResolution);
-        return;
+        renderItemBrowser(cachedResolution); return;
       }
       const allGrp = e.target.closest("[data-all-group]");
       if (allGrp) {
-        const g = allGrp.dataset.allGroup;
-        state.groupLimits.set(g, Number.MAX_SAFE_INTEGER);
-        renderItemBrowser(cachedResolution);
-        return;
+        state.groupLimits.set(allGrp.dataset.allGroup, Number.MAX_SAFE_INTEGER);
+        renderItemBrowser(cachedResolution); return;
       }
       const togItem = e.target.closest("[data-toggle-item]");
-      if (togItem) {
-        toggleItemInActive(togItem.dataset.toggleItem, "items");
-        return;
-      }
+      if (togItem) { toggleItemInActive(togItem.dataset.toggleItem, "items"); return; }
       const togEx = e.target.closest("[data-toggle-exclude]");
-      if (togEx) {
-        toggleItemInActive(togEx.dataset.toggleExclude, "exclude");
-        return;
-      }
+      if (togEx) { toggleItemInActive(togEx.dataset.toggleExclude, "exclude"); return; }
       const copyCls = e.target.closest("[data-copy-cls]");
-      if (copyCls) {
-        copyText(copyCls.dataset.copyCls, `Copied ${copyCls.dataset.copyCls}`);
-        return;
-      }
+      if (copyCls) { copyText(copyCls.dataset.copyCls, `Copied ${copyCls.dataset.copyCls}`); return; }
     });
 
     document.getElementById("itemBrowserBody").addEventListener("change", (e) => {
       if (e.target.classList.contains("item-check")) {
-        const clsLower = e.target.dataset.cls.toLowerCase();
-        if (e.target.checked) state.selectedItems.add(clsLower);
-        else state.selectedItems.delete(clsLower);
+        const k = e.target.dataset.cls.toLowerCase();
+        if (e.target.checked) state.selectedItems.add(k); else state.selectedItems.delete(k);
         updateBatchBar();
       }
     });
 
-    // Batch bar actions
     const getSelectedCanonical = () => {
       if (!state.dataset) return [];
       const out = [];
-      for (const k of state.selectedItems) {
-        const it = state.dataset.itemByClassLower.get(k);
-        if (it) out.push(it.cls);
-      }
+      for (const k of state.selectedItems) { const it = state.dataset.itemByClassLower.get(k); if (it) out.push(it.cls); }
       return out;
     };
     document.getElementById("btnBatchAdd").addEventListener("click", () => {
-      const cat = getActiveCategory();
-      const clsList = getSelectedCanonical();
-      if (!cat || clsList.length === 0) return;
-      cat.items = dedupeCaseInsensitive([...cat.items, ...clsList]);
-      state.selectedItems.clear();
-      renderAll();
-      showToast(`Added ${clsList.length} item(s) to ${cat.name}`);
+      const cat = getActiveCategory(); const list = getSelectedCanonical();
+      if (!cat || list.length === 0) return;
+      cat.items = dedupeCaseInsensitive([...cat.items, ...list]);
+      state.selectedItems.clear(); renderAll();
     });
     document.getElementById("btnBatchExclude").addEventListener("click", () => {
-      const cat = getActiveCategory();
-      const clsList = getSelectedCanonical();
-      if (!cat || clsList.length === 0) return;
-      cat.exclude = dedupeCaseInsensitive([...cat.exclude, ...clsList]);
-      state.selectedItems.clear();
-      renderAll();
-      showToast(`Excluded ${clsList.length} item(s) in ${cat.name}`);
+      const cat = getActiveCategory(); const list = getSelectedCanonical();
+      if (!cat || list.length === 0) return;
+      cat.exclude = dedupeCaseInsensitive([...cat.exclude, ...list]);
+      state.selectedItems.clear(); renderAll();
     });
     document.getElementById("btnBatchRemove").addEventListener("click", () => {
-      const cat = getActiveCategory();
-      if (!cat || state.selectedItems.size === 0) return;
+      const cat = getActiveCategory(); if (!cat) return;
       cat.items = cat.items.filter((x) => !state.selectedItems.has(x.toLowerCase()));
       cat.exclude = cat.exclude.filter((x) => !state.selectedItems.has(x.toLowerCase()));
-      state.selectedItems.clear();
-      renderAll();
-      showToast(`Removed selected items from ${cat.name}`);
+      state.selectedItems.clear(); renderAll();
     });
-    document.getElementById("btnBatchClear").addEventListener("click", () => {
-      state.selectedItems.clear();
-      renderItemBrowser(cachedResolution);
-    });
+    document.getElementById("btnBatchClear").addEventListener("click", () => { state.selectedItems.clear(); renderItemBrowser(cachedResolution); });
 
-    // Modals close
-    document.querySelectorAll("[data-close-modal]").forEach((btn) => {
-      btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
-    });
-    document.querySelectorAll(".modal-backdrop").forEach((bg) => {
-      bg.addEventListener("click", (e) => { if (e.target === bg) closeModal(bg.id); });
-    });
+    document.querySelectorAll("[data-close-modal]").forEach((btn) => btn.addEventListener("click", () => closeModal(btn.dataset.closeModal)));
+    document.querySelectorAll(".modal-backdrop").forEach((bg) => bg.addEventListener("click", (e) => { if (e.target === bg) closeModal(bg.id); }));
 
-    // Modlist Modal
     const jsonTa = document.getElementById("modlistJsonInput");
-    const checkEmbeddedPreview = () => {
+    const checkJsonPreview = () => {
       const msg = document.getElementById("modlistParseMsg");
       const wrap = document.getElementById("importEmbeddedCatsWrap");
       const text = jsonTa.value.trim();
-      if (!text) {
-        msg.textContent = "";
-        wrap.style.display = "none";
-        return;
-      }
+      if (!text) { msg.textContent = ""; wrap.classList.add("hidden"); return; }
       const res = parseModlistJSON(text);
       if (!res.ok) {
-        msg.style.color = "var(--red)";
-        msg.textContent = res.error;
-        wrap.style.display = "none";
+        msg.style.color = "var(--red)"; msg.textContent = res.error; wrap.classList.add("hidden");
       } else {
         msg.style.color = "var(--green)";
-        msg.textContent = `Ready: ${res.dataset.items.length.toLocaleString()} items across ${res.dataset.mods.length} mod(s) and ${res.dataset.buttons.length} ACE button(s).`;
-        wrap.style.display = res.dataset.currentCategories.trim() ? "flex" : "none";
+        msg.textContent = `${res.dataset.items.length.toLocaleString()} items, ${res.dataset.mods.length} mods`;
+        const hasCats = Boolean(res.dataset.currentCategories.trim());
+        wrap.classList.toggle("hidden", !hasCats);
+        if (hasCats && state.categories.length === 0) {
+          document.getElementById("chkImportEmbeddedCats").checked = true;
+        }
       }
     };
-    jsonTa.addEventListener("input", checkEmbeddedPreview);
+    jsonTa.addEventListener("input", checkJsonPreview);
 
     document.getElementById("btnPasteClipboardJson").addEventListener("click", async () => {
-      try {
-        const text = await navigator.clipboard.readText();
-        jsonTa.value = text;
-        checkEmbeddedPreview();
-      } catch (_) {
-        showToast("Clipboard blocked by browser — press Ctrl+V in the text box");
-        jsonTa.focus();
-      }
+      try { jsonTa.value = await navigator.clipboard.readText(); checkJsonPreview(); }
+      catch (_) { showToast("Press Ctrl+V in the text box"); jsonTa.focus(); }
     });
-    document.getElementById("btnPickFileJson").addEventListener("click", () => {
-      document.getElementById("fileInputJson").click();
-    });
+    document.getElementById("btnPickFileJson").addEventListener("click", () => document.getElementById("fileInputJson").click());
     document.getElementById("fileInputJson").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
+      const file = e.target.files?.[0]; if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
-        jsonTa.value = String(reader.result || "");
-        checkEmbeddedPreview();
-      };
-      reader.readAsText(file);
-      e.target.value = "";
+      reader.onload = () => { jsonTa.value = String(reader.result || ""); checkJsonPreview(); };
+      reader.readAsText(file); e.target.value = "";
     });
     document.getElementById("btnLoadDemo").addEventListener("click", () => loadDemoDataset());
     document.getElementById("btnConfirmModlist").addEventListener("click", () => {
       const res = parseModlistJSON(jsonTa.value.trim());
       if (!res.ok) {
         const msg = document.getElementById("modlistParseMsg");
-        msg.style.color = "var(--red)";
-        msg.textContent = res.error;
-        return;
+        msg.style.color = "var(--red)"; msg.textContent = res.error; return;
       }
-      const importCats = document.getElementById("chkImportEmbeddedCats").checked;
-      applyDataset(res.dataset, res.dataset.armaVersion ? `Arma ${res.dataset.armaVersion}` : "Imported", importCats);
+      applyDataset(res.dataset, document.getElementById("chkImportEmbeddedCats").checked);
       closeModal("modlistModal");
-      showToast(`Loaded ${res.dataset.items.length.toLocaleString()} items (${res.dataset.mods.length} mods)`);
+      showToast(`Loaded ${res.dataset.items.length.toLocaleString()} items`);
     });
 
-    // Drag & Drop JSON anywhere
     let dragDepth = 0;
     const dropOverlay = document.getElementById("dropOverlay");
-    window.addEventListener("dragenter", (e) => {
-      e.preventDefault();
-      dragDepth++;
-      dropOverlay.classList.remove("hidden");
-    });
+    window.addEventListener("dragenter", (e) => { e.preventDefault(); dragDepth++; dropOverlay.classList.remove("hidden"); });
     window.addEventListener("dragover", (e) => e.preventDefault());
-    window.addEventListener("dragleave", () => {
-      dragDepth = Math.max(0, dragDepth - 1);
-      if (dragDepth === 0) dropOverlay.classList.add("hidden");
-    });
+    window.addEventListener("dragleave", () => { dragDepth = Math.max(0, dragDepth - 1); if (dragDepth === 0) dropOverlay.classList.add("hidden"); });
     window.addEventListener("drop", (e) => {
-      e.preventDefault();
-      dragDepth = 0;
-      dropOverlay.classList.add("hidden");
-      const file = e.dataTransfer?.files?.[0];
-      if (!file) return;
+      e.preventDefault(); dragDepth = 0; dropOverlay.classList.add("hidden");
+      const file = e.dataTransfer?.files?.[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
         const text = String(reader.result || "");
-        const res = parseModlistJSON(text);
-        if (!res.ok) {
-          showToast(`Failed to load ${file.name}: ${res.error}`);
-          return;
+        if (/\.sqf$/i.test(file.name) || /acat_main_categories/i.test(text) || text.trim().startsWith("[")) {
+          const sqfRes = importCategoriesString(text);
+          if (sqfRes.ok && sqfRes.categories.length > 0) {
+            state.categories = sqfRes.categories;
+            state.selectedCatUid = state.categories[0]?._uid || null;
+            renderAll();
+            showToast(`Imported ${sqfRes.categories.length} category(ies)`);
+            return;
+          }
         }
-        applyDataset(res.dataset, file.name);
-        showToast(`Loaded ${res.dataset.items.length.toLocaleString()} items from ${file.name}`);
+        const res = parseModlistJSON(text);
+        if (!res.ok) { showToast(res.error); return; }
+        applyDataset(res.dataset); showToast(`Loaded ${res.dataset.items.length.toLocaleString()} items`);
       };
       reader.readAsText(file);
     });
 
-    // Import SQF Modal
     const sqfInput = document.getElementById("importSqfInput");
     const sqfStatus = document.getElementById("importSqfStatus");
-    const previewSqfImport = () => {
+    const previewSqf = () => {
       const text = sqfInput.value.trim();
       if (!text) { sqfStatus.textContent = ""; return; }
       const res = importCategoriesString(text);
-      if (!res.ok) {
-        sqfStatus.style.color = "var(--red)";
-        sqfStatus.textContent = `Parse error: ${res.error}`;
-      } else {
-        sqfStatus.style.color = "var(--green)";
-        sqfStatus.textContent = `Parsed ${res.categories.length} category(ies).` +
-          (res.warnings.length ? ` (${res.warnings.join(" ")})` : "");
-      }
+      sqfStatus.style.color = res.ok ? "var(--green)" : "var(--red)";
+      sqfStatus.textContent = res.ok ? `${res.categories.length} category(ies)` : res.error;
     };
-    sqfInput.addEventListener("input", previewSqfImport);
+    sqfInput.addEventListener("input", previewSqf);
+    document.getElementById("btnPasteClipboardSqf").addEventListener("click", async () => {
+      try { sqfInput.value = await navigator.clipboard.readText(); previewSqf(); }
+      catch (_) { showToast("Press Ctrl+V in the text box"); sqfInput.focus(); }
+    });
+    document.getElementById("btnPickFileSqf").addEventListener("click", () => document.getElementById("fileInputSqf").click());
+    document.getElementById("fileInputSqf").addEventListener("change", (e) => {
+      const file = e.target.files?.[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { sqfInput.value = String(reader.result || ""); previewSqf(); };
+      reader.readAsText(file); e.target.value = "";
+    });
     document.getElementById("btnConfirmImportSqf").addEventListener("click", () => {
       const res = importCategoriesString(sqfInput.value.trim());
-      if (!res.ok) {
-        sqfStatus.style.color = "var(--red)";
-        sqfStatus.textContent = `Parse error: ${res.error}`;
-        return;
-      }
+      if (!res.ok) { sqfStatus.style.color = "var(--red)"; sqfStatus.textContent = res.error; return; }
       const mode = document.querySelector('input[name="importMode"]:checked')?.value || "replace";
-      if (mode === "replace") {
-        state.categories = res.categories;
-      } else {
-        state.categories = [...state.categories, ...res.categories];
-      }
+      if (mode === "replace") state.categories = res.categories;
+      else if (mode === "merge") state.categories = mergeCategoriesById(state.categories, res.categories);
+      else state.categories = [...state.categories, ...res.categories];
       state.selectedCatUid = state.categories[0]?._uid || null;
-      closeModal("importSqfModal");
-      renderAll();
+      closeModal("importSqfModal"); renderAll();
       showToast(`Imported ${res.categories.length} category(ies)`);
     });
   }
 
-  // Expose core engine for automated verification
   window.ACATBuilder = {
-    parseSQFSimpleArray,
-    unwrapCBASetting,
-    parseAcatList,
-    importCategoriesString,
-    serializeCategories,
-    parseModlistJSON,
-    computeResolution,
-    DEMO_EXPORT,
-    getState: () => state
+    parseSQFSimpleArray, unwrapCBASetting, parseAcatList,
+    importCategoriesString, mergeCategoriesById, serializeCategories, parseModlistJSON,
+    computeResolution, DEMO_EXPORT, getState: () => state
   };
 
-  // Boot
   loadSavedState();
   initEvents();
-  syncRightTabButtons();
+  syncRightTabs();
   renderAll();
 })();
 </script>
