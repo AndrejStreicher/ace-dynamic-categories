@@ -13,11 +13,38 @@ call acat_main_fnc_onClosed; // in case the last arsenal did not close properly
 
 if (is3DEN || {!acat_main_enabled}) exitWith {};
 
-private _categories = call acat_main_fnc_getCategories;
+if (isNil "ace_arsenal_customRightPanelButtons") then {
+    ace_arsenal_customRightPanelButtons = [];
+};
+acat_main_originalButtons = ace_arsenal_customRightPanelButtons;
+
+private _categories = [acat_main_originalButtons] call acat_main_fnc_getCategories;
+
+// Hide existing ACE/mod buttons specified in settings (by display name or $STR_ key)
+private _hidden = ([missionNamespace getVariable ["acat_main_hideButtons", ""], true] call acat_main_fnc_parseList) apply {
+    private _resolved = if ((_x select [0, 1]) == "$") then {
+        private _loc = localize (_x select [1]);
+        [_x, _loc] select (_loc != "")
+    } else {
+        _x
+    };
+    toLowerANSI _resolved
+};
+
+if (_categories isEqualTo [] && {_hidden isEqualTo []}) exitWith {};
+
 private _unitRoles = [ace_arsenal_center] call acat_main_fnc_getRoles;
 private _visible = _categories select {
     private _roles = _x select 3;
-    _roles isEqualTo [] || {_roles arrayIntersect _unitRoles isNotEqualTo []}
+    private _synced = _x select 5;
+    private _excludeRoles = _x select 6;
+    if (_excludeRoles arrayIntersect _unitRoles isNotEqualTo []) then {
+        false
+    } else {
+        (_roles isEqualTo [] && {_synced isEqualTo []})
+        || {_roles arrayIntersect _unitRoles isNotEqualTo []}
+        || {ace_arsenal_center in _synced}
+    }
 };
 
 // An item in several categories is available if the unit sees any of them
@@ -29,27 +56,22 @@ private _blocked = +_claimed;
 } forEach _visible;
 acat_main_blocked = keys _blocked;
 
-call acat_main_fnc_applyFilter;
-
-// Buttons. Those of ACE and other mods keep their position and lose the items that moved to a category
-if (isNil "ace_arsenal_customRightPanelButtons") then {
-    ace_arsenal_customRightPanelButtons = [];
+if (acat_main_blocked isNotEqualTo []) then {
+    call acat_main_fnc_applyFilter;
 };
-acat_main_originalButtons = ace_arsenal_customRightPanelButtons;
 
-// ACE gives its buttons no ID, only a translated name. Their items go to Misc
-private _hidden = [];
-if (acat_main_hideAceMedical) then {_hidden pushBack localize "STR_ACE_Medical_Treatment_medicalTab"};
-if (acat_main_hideAceFieldRations) then {_hidden pushBack localize "STR_ACE_Field_Rations_DisplayName"};
-_hidden = _hidden - [""]; // ACE addon not loaded
-
+private _stripOther = missionNamespace getVariable ["acat_main_stripOtherButtons", true];
 private _buttons = [];
 _buttons resize SLOTS;
 {
-    if (isNil "_x" || {(_x select 2) in _hidden}) then {continue};
+    if (isNil "_x" || {(toLowerANSI (_x select 2)) in _hidden}) then {continue};
     private _button = +_x;
     private _items = _button select 0;
-    private _left = _items select {!(_x in _claimed)};
+    private _left = if (_stripOther) then {
+        _items select {!(_x in _claimed)}
+    } else {
+        _items select {!(_x in _blocked)}
+    };
     if (_left isEqualTo [] && {_items isNotEqualTo []}) then {continue};
     _button set [0, _left];
     _buttons set [_forEachIndex, _button];
@@ -59,12 +81,12 @@ _buttons resize SLOTS;
 private _miscItems = ace_arsenal_virtualItems get 17;
 private _miscGoggles = ace_arsenal_virtualItems get 18;
 {
-    _x params ["_class", "_name", "_icon", "", "_items"];
+    _x params ["_id", "_name", "_icon", "", "_items"];
     if (_items findIf {_x in _miscItems || {_x in _miscGoggles}} == -1) then {continue};
 
     private _slot = _buttons findIf {isNil "_x"};
     if (_slot == -1) then {
-        diag_log text format ["[ACAT] No free button for category %1, its items are under Misc", _class];
+        diag_log text format ["[ACAT] No free button for category %1, its items are under Misc", _id];
         continue;
     };
     _buttons set [_slot, [_items, _icon, _name, false]];

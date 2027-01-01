@@ -6,64 +6,116 @@
             <Czech>Role v arzenálu</Czech>
         </Key>
         <Key ID="STR_acat_main_Attribute_Roles_Tooltip">
-            <English>Extra roles that decide which ACE Arsenal categories this unit sees, separated by commas. Example: sl, logistics\nMedics, engineers and explosive specialists get their role automatically.</English>
-            <Czech>Další role, podle kterých jednotka vidí kategorie v ACE Arzenálu, oddělené čárkou. Příklad: sl, logistics\nMedik, ženista a pyrotechnik dostanou svou roli automaticky.</Czech>
+            <English>Roles that decide which ACE Arsenal categories this unit sees, separated by commas. Example: sl, logistics</English>
+            <Czech>Role, podle kterých jednotka vidí kategorie v ACE Arzenálu, oddělené čárkou. Příklad: sl, logistics</Czech>
         </Key>
         <Key ID="STR_acat_main_Category">
             <English>ACE Dynamic Categories</English>
             <Czech>ACE Dynamické kategorie</Czech>
         </Key>
-        <Key ID="STR_acat_main_Category_Custom1">
-            <English>Custom 1</English>
-            <Czech>Vlastní 1</Czech>
+        <Key ID="STR_acat_main_Menu_ExportItems">
+            <English>ACE Dynamic Categories: Export Modlist Items (JSON)</English>
+            <Czech>ACE Dynamické kategorie: Exportovat předměty modlistu (JSON)</Czech>
         </Key>
-        <Key ID="STR_acat_main_Category_Custom2">
-            <English>Custom 2</English>
-            <Czech>Vlastní 2</Czech>
+        <Key ID="STR_acat_main_Module_Category">
+            <English>Dynamic Arsenal Category</English>
+            <Czech>Dynamická kategorie arzenálu</Czech>
         </Key>
-        <Key ID="STR_acat_main_Category_Engineer">
-            <English>Engineer</English>
-            <Czech>Ženista</Czech>
+        <Key ID="STR_acat_main_Module_Category_Description">
+            <English>Defines a dynamic ACE Arsenal category for this mission. Optionally synchronize units to grant them access to this category directly.</English>
+            <Czech>Definuje dynamickou kategorii v ACE Arzenálu pro tuto misi. Volitelně synchronizujte jednotky pro přímý přístup k této kategorii.</Czech>
         </Key>
-        <Key ID="STR_acat_main_Category_Logistics">
-            <English>Logistics</English>
-            <Czech>Logistika</Czech>
+        <Key ID="STR_acat_main_Module_Exclude">
+            <English>Exclude items</English>
+            <Czech>Vyloučit předměty</Czech>
         </Key>
-        <Key ID="STR_acat_main_Category_MedicalInfantry">
-            <English>Medical - Infantry</English>
-            <Czech>Zdravotnictví - pěchota</Czech>
+        <Key ID="STR_acat_main_Module_ExcludeRoles">
+            <English>Exclude roles</English>
+            <Czech>Vyloučit role</Czech>
         </Key>
-        <Key ID="STR_acat_main_Category_MedicalMedic">
-            <English>Medical - Medic</English>
-            <Czech>Zdravotnictví - medik</Czech>
+        <Key ID="STR_acat_main_Module_ExcludeRoles_Tooltip">
+            <English>Roles that must NOT see this category, separated by commas (e.g. hide Infantry Medical from medics).</English>
+            <Czech>Role, které tuto kategorii NEMAJÍ vidět, oddělené čárkou (např. skrýt pěchotní zdravotnictví pro mediky).</Czech>
         </Key>
-        <Key ID="STR_acat_main_Category_SquadLeader">
-            <English>Squad leader</English>
-            <Czech>Velitel družstva</Czech>
+        <Key ID="STR_acat_main_Module_Exclude_Tooltip">
+            <English>Class names to exclude from this category (useful with From buttons).</English>
+            <Czech>Názvy tříd, které se z této kategorie vyloučí (užitečné spolu s Převzít z tlačítek).</Czech>
         </Key>
-        <Key ID="STR_acat_main_Setting_Add">
-            <English>Add items</English>
-            <Czech>Přidat předměty</Czech>
+        <Key ID="STR_acat_main_Module_FromButtons">
+            <English>From buttons</English>
+            <Czech>Převzít z tlačítek</Czech>
         </Key>
-        <Key ID="STR_acat_main_Setting_Add_Tooltip">
-            <English>Class names separated by commas, or a pasted array. Added to the default items.</English>
-            <Czech>Názvy tříd oddělené čárkou, nebo vložené pole. Přidají se k výchozím předmětům.</Czech>
+        <Key ID="STR_acat_main_Module_FromButtons_Tooltip">
+            <English>Existing ACE/mod button names (or $STR_ keys) separated by commas. Items from those buttons are added to this category.</English>
+            <Czech>Názvy stávajících tlačítek ACE/modů (nebo klíče $STR_) oddělené čárkou. Předměty z těchto tlačítek se přidají do této kategorie.</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Module_Icon">
+            <English>Icon</English>
+            <Czech>Ikona</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Module_Icon_Tooltip">
+            <English>Optional .paa texture path. Empty: default ACE custom category icon.</English>
+            <Czech>Volitelná cesta k .paa textuře. Prázdné: výchozí ikona vlastní kategorie ACE.</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Module_Id">
+            <English>Category ID</English>
+            <Czech>ID kategorie</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Module_Id_Tooltip">
+            <English>Optional unique ID. Set this to override a config/description.ext category or allow CBA settings to override this module.</English>
+            <Czech>Volitelné unikátní ID. Nastavte pro přepsání kategorie z configu/description.ext nebo pro přepsání z CBA nastavení.</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Module_Items">
+            <English>Items</English>
+            <Czech>Předměty</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Module_Items_Tooltip">
+            <English>Class names separated by commas/newlines, or a pasted SQF array.</English>
+            <Czech>Názvy tříd oddělené čárkou/řádky, nebo vložené SQF pole.</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Module_Name">
+            <English>Name</English>
+            <Czech>Název</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Module_Name_Tooltip">
+            <English>Button tooltip text (supports $STR_ localization keys).</English>
+            <Czech>Popisek tlačítka (podporuje lokalizační klíče $STR_).</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Module_OnlyUnclaimed">
+            <English>Only unclaimed from buttons</English>
+            <Czech>Pouze nezařazené z tlačítek</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Module_OnlyUnclaimed_Tooltip">
+            <English>When checked, From buttons skips items already explicitly listed in another enabled category.</English>
+            <Czech>Po zaškrtnutí přeskočí Převzít z tlačítek předměty již explicitně uvedené v jiné zapnuté kategorii.</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Module_Roles_Tooltip">
+            <English>Roles allowed to see and take items from this category, separated by commas. Empty: everyone (unless units are synced to this module).</English>
+            <Czech>Role, které vidí kategorii a mohou brát její předměty, oddělené čárkou. Prázdné: všichni (pokud k modulu nejsou synchronizovány jednotky).</Czech>
         </Key>
         <Key ID="STR_acat_main_Setting_AutoRoles">
             <English>Roles from training</English>
             <Czech>Role podle výcviku</Czech>
         </Key>
         <Key ID="STR_acat_main_Setting_AutoRoles_Tooltip">
-            <English>Gives units the roles medic, doctor, engineer and eod based on their ACE or Arma training. When off, only roles from Eden or scripts count.</English>
-            <Czech>Přidělí jednotkám role medic, doctor, engineer a eod podle jejich výcviku v ACE nebo Armě. Po vypnutí platí jen role z Edenu nebo skriptů.</Czech>
+            <English>Gives units the roles medic, doctor, engineer and eod based on their ACE or Arma training. Off by default.</English>
+            <Czech>Přidělí jednotkám role medic, doctor, engineer a eod podle jejich výcviku v ACE nebo Armě. Ve výchozím stavu vypnuto.</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Setting_Categories">
+            <English>Categories</English>
+            <Czech>Kategorie</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Setting_Categories_Tooltip">
+            <English>SQF array of category definitions: [[name, icon, roles, items], ...] or key-value pairs. Best configured in cba_settings.sqf or pasted here.</English>
+            <Czech>SQF pole definic kategorií: [[název, ikona, role, předměty], ...] nebo páry klíč-hodnota. Ideální pro cba_settings.sqf nebo vložení zde.</Czech>
         </Key>
         <Key ID="STR_acat_main_Setting_CategoryEnabled">
             <English>Enabled</English>
             <Czech>Zapnuto</Czech>
         </Key>
         <Key ID="STR_acat_main_Setting_CategoryEnabled_Tooltip">
-            <English>When off, the items go back to their usual place and everyone can take them.</English>
-            <Czech>Po vypnutí se předměty vrátí na obvyklé místo a může si je vzít každý.</Czech>
+            <English>When off, this category is ignored and its items are not restricted by it.</English>
+            <Czech>Po vypnutí se tato kategorie ignoruje a její předměty nejsou omezeny.</Czech>
         </Key>
         <Key ID="STR_acat_main_Setting_Enabled">
             <English>Enable categories</English>
@@ -73,41 +125,33 @@
             <English>Applies the next time an arsenal is opened, like all settings here.</English>
             <Czech>Projeví se při dalším otevření arzenálu, stejně jako všechna nastavení zde.</Czech>
         </Key>
-        <Key ID="STR_acat_main_Setting_HideAceFieldRations">
-            <English>Hide ACE Field Rations</English>
-            <Czech>Skrýt ACE Field Rations</Czech>
+        <Key ID="STR_acat_main_Setting_HideButtons">
+            <English>Hide ACE/mod buttons</English>
+            <Czech>Skrýt tlačítka ACE/modů</Czech>
         </Key>
-        <Key ID="STR_acat_main_Setting_HideAceMedical">
-            <English>Hide ACE Medical</English>
-            <Czech>Skrýt ACE Medical</Czech>
+        <Key ID="STR_acat_main_Setting_HideButtons_Tooltip">
+            <English>Existing button names (or $STR_ keys) to hide, separated by commas. Example: Medical Items, ACE Field Rations. Their unclaimed items move to Misc.</English>
+            <Czech>Názvy stávajících tlačítek (nebo klíče $STR_) ke skrytí, oddělené čárkou. Nezařazené předměty se přesunou do Ostatních.</Czech>
         </Key>
-        <Key ID="STR_acat_main_Setting_HideAce_Tooltip">
-            <English>Hides ACE's own button in the arsenal. Items that are in none of the categories here move to Misc and everyone can still take them.</English>
-            <Czech>Skryje v arzenálu vlastní tlačítko ACE. Předměty, které nejsou v žádné zdejší kategorii, se přesunou mezi ostatní předměty a může si je dál vzít každý.</Czech>
+        <Key ID="STR_acat_main_Setting_RoleRules">
+            <English>Role rules from slot name</English>
+            <Czech>Pravidla rolí podle názvu slotu</Czech>
         </Key>
-        <Key ID="STR_acat_main_Setting_Name">
-            <English>Name</English>
-            <Czech>Název</Czech>
-        </Key>
-        <Key ID="STR_acat_main_Setting_Name_Tooltip">
-            <English>Empty: default name.</English>
-            <Czech>Prázdné: výchozí název.</Czech>
-        </Key>
-        <Key ID="STR_acat_main_Setting_Remove">
-            <English>Remove items</English>
-            <Czech>Odebrat předměty</Czech>
-        </Key>
-        <Key ID="STR_acat_main_Setting_Remove_Tooltip">
-            <English>Class names of default items that do not belong in this category. Medical items removed from Infantry move to Medic.</English>
-            <Czech>Názvy tříd výchozích předmětů, které do kategorie nepatří. Zdravotnické předměty odebrané pěchotě se přesunou k medikovi.</Czech>
+        <Key ID="STR_acat_main_Setting_RoleRules_Tooltip">
+            <English>SQF array mapping lobby Role Description (or @SquadName) keywords to roles: [[pattern, roles], ...]. Case-insensitive.</English>
+            <Czech>SQF pole mapující klíčová slova z názvu slotu (nebo @NázevDružstva) na role: [[vzor, role], ...]. Nezáleží na velikosti písmen.</Czech>
         </Key>
         <Key ID="STR_acat_main_Setting_Roles">
             <English>Roles</English>
             <Czech>Role</Czech>
         </Key>
-        <Key ID="STR_acat_main_Setting_Roles_Tooltip">
-            <English>Who sees the category and can take its items, separated by commas. One matching role is enough. Empty: everyone.</English>
-            <Czech>Kdo vidí kategorii a může si brát její předměty, oddělené čárkou. Stačí jedna shodná role. Prázdné: všichni.</Czech>
+        <Key ID="STR_acat_main_Setting_StripOtherButtons">
+            <English>Remove items from other buttons</English>
+            <Czech>Odebrat předměty z ostatních tlačítek</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Setting_StripOtherButtons_Tooltip">
+            <English>Removes categorized items from existing ACE/mod buttons so they are not duplicated. Turn off to show them in both.</English>
+            <Czech>Odebere zařazené předměty ze stávajících tlačítek ACE/modů, aby se neduplikovaly. Vypnutím se zobrazí v obou.</Czech>
         </Key>
     </Package>
 </Project>

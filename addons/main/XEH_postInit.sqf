@@ -12,6 +12,20 @@ if (!hasInterface) exitWith {};
     [true, false] call ace_arsenal_fnc_refresh;
 }] call CBA_fnc_addEventHandler;
 
+// Preserve unit roles and synced category modules across respawns
+["respawn", {
+    params ["_newUnit", "_oldUnit"];
+    private _roles = _oldUnit getVariable "acat_roles";
+    if (!isNil "_roles") then {
+        _newUnit setVariable ["acat_roles", _roles, true];
+    };
+    {
+        if (_oldUnit in synchronizedObjects _x) then {
+            _x synchronizeObjectsAdd [_newUnit];
+        };
+    } forEach allMissionObjects "acat_module_category";
+}] call CBA_fnc_addPlayerEventHandler;
+
 if (isFilePatchingEnabled) then {
     call compile preprocessFileLineNumbers "\x\acat\addons\main\dev.sqf";
 };

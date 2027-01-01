@@ -8,6 +8,7 @@ private _compile = {
     };
 };
 acat_main_fnc_applyFilter = "applyFilter" call _compile;
+acat_main_fnc_exportItems = "exportItems" call _compile;
 acat_main_fnc_getCategories = "getCategories" call _compile;
 acat_main_fnc_getRoles = "getRoles" call _compile;
 acat_main_fnc_onClosed = "onClosed" call _compile;
@@ -33,48 +34,42 @@ private _category = localize "STR_acat_main_Category";
     "CHECKBOX",
     [localize "STR_acat_main_Setting_AutoRoles", localize "STR_acat_main_Setting_AutoRoles_Tooltip"],
     _category,
+    false,
+    1
+] call CBA_fnc_addSetting;
+
+[
+    "acat_main_roleRules",
+    "EDITBOX",
+    [localize "STR_acat_main_Setting_RoleRules", localize "STR_acat_main_Setting_RoleRules_Tooltip"],
+    _category,
+    "",
+    1
+] call CBA_fnc_addSetting;
+
+[
+    "acat_main_stripOtherButtons",
+    "CHECKBOX",
+    [localize "STR_acat_main_Setting_StripOtherButtons", localize "STR_acat_main_Setting_StripOtherButtons_Tooltip"],
+    _category,
     true,
     1
 ] call CBA_fnc_addSetting;
 
 [
-    "acat_main_hideAceMedical",
-    "CHECKBOX",
-    [localize "STR_acat_main_Setting_HideAceMedical", localize "STR_acat_main_Setting_HideAce_Tooltip"],
+    "acat_main_hideButtons",
+    "EDITBOX",
+    [localize "STR_acat_main_Setting_HideButtons", localize "STR_acat_main_Setting_HideButtons_Tooltip"],
     _category,
-    false,
+    "",
     1
 ] call CBA_fnc_addSetting;
 
 [
-    "acat_main_hideAceFieldRations",
-    "CHECKBOX",
-    [localize "STR_acat_main_Setting_HideAceFieldRations", localize "STR_acat_main_Setting_HideAce_Tooltip"],
+    "acat_main_categories",
+    "EDITBOX",
+    [localize "STR_acat_main_Setting_Categories", localize "STR_acat_main_Setting_Categories_Tooltip"],
     _category,
-    false,
+    "",
     1
 ] call CBA_fnc_addSetting;
-
-{
-    private _prefix = "acat_main_" + configName _x;
-    private _subCategory = [_category, getText (_x >> "name")];
-
-    [
-        _prefix + "_enabled",
-        "CHECKBOX",
-        [localize "STR_acat_main_Setting_CategoryEnabled", localize "STR_acat_main_Setting_CategoryEnabled_Tooltip"],
-        _subCategory,
-        true,
-        1
-    ] call CBA_fnc_addSetting;
-
-    {
-        _x params ["_suffix", "_title", "_tooltip", "_default"];
-        [_prefix + _suffix, "EDITBOX", [_title, _tooltip], _subCategory, _default, 1] call CBA_fnc_addSetting;
-    } forEach [
-        ["_name", localize "STR_acat_main_Setting_Name", localize "STR_acat_main_Setting_Name_Tooltip", ""],
-        ["_roles", localize "STR_acat_main_Setting_Roles", localize "STR_acat_main_Setting_Roles_Tooltip", getArray (_x >> "roles") joinString ", "],
-        ["_add", localize "STR_acat_main_Setting_Add", localize "STR_acat_main_Setting_Add_Tooltip", ""],
-        ["_remove", localize "STR_acat_main_Setting_Remove", localize "STR_acat_main_Setting_Remove_Tooltip", ""]
-    ];
-} forEach ("true" configClasses (configFile >> "ACAT_Categories"));
