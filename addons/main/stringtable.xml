@@ -73,6 +73,18 @@
             <English>Applies the next time an arsenal is opened, like all settings here.</English>
             <Czech>Projeví se při dalším otevření arzenálu, stejně jako všechna nastavení zde.</Czech>
         </Key>
+        <Key ID="STR_acat_main_Setting_HideAceFieldRations">
+            <English>Hide ACE Field Rations</English>
+            <Czech>Skrýt ACE Field Rations</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Setting_HideAceMedical">
+            <English>Hide ACE Medical</English>
+            <Czech>Skrýt ACE Medical</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Setting_HideAce_Tooltip">
+            <English>Hides ACE's own button in the arsenal. Items that are in none of the categories here move to Misc and everyone can still take them.</English>
+            <Czech>Skryje v arzenálu vlastní tlačítko ACE. Předměty, které nejsou v žádné zdejší kategorii, se přesunou mezi ostatní předměty a může si je dál vzít každý.</Czech>
+        </Key>
         <Key ID="STR_acat_main_Setting_Name">
             <English>Name</English>
             <Czech>Název</Czech>

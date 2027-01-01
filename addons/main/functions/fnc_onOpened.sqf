@@ -37,10 +37,16 @@ if (isNil "ace_arsenal_customRightPanelButtons") then {
 };
 acat_main_originalButtons = ace_arsenal_customRightPanelButtons;
 
+// ACE gives its buttons no ID, only a translated name. Their items go to Misc
+private _hidden = [];
+if (acat_main_hideAceMedical) then {_hidden pushBack localize "STR_ACE_Medical_Treatment_medicalTab"};
+if (acat_main_hideAceFieldRations) then {_hidden pushBack localize "STR_ACE_Field_Rations_DisplayName"};
+_hidden = _hidden - [""]; // ACE addon not loaded
+
 private _buttons = [];
 _buttons resize SLOTS;
 {
-    if (isNil "_x") then {continue};
+    if (isNil "_x" || {(_x select 2) in _hidden}) then {continue};
     private _button = +_x;
     private _items = _button select 0;
     private _left = _items select {!(_x in _claimed)};

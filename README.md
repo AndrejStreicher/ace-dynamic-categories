@@ -30,6 +30,7 @@ Role names are free text: any name works if it is also in a category's *Roles* s
 ## Settings
 
 Addon Options > *ACE Dynamic Categories*, decided by the server. Per category: enabled, name, roles, items to add, items to remove.
+*Hide ACE Medical* and *Hide ACE Field Rations* remove ACE's own buttons (off by default). Their items that are in no category move to Misc and stay available to everyone.
 Changes to settings and roles apply the next time an arsenal is opened.
 
 - Items are class names separated by commas. A pasted SQF array works too.

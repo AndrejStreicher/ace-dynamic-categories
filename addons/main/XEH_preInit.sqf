@@ -37,6 +37,24 @@ private _category = localize "STR_acat_main_Category";
     1
 ] call CBA_fnc_addSetting;
 
+[
+    "acat_main_hideAceMedical",
+    "CHECKBOX",
+    [localize "STR_acat_main_Setting_HideAceMedical", localize "STR_acat_main_Setting_HideAce_Tooltip"],
+    _category,
+    false,
+    1
+] call CBA_fnc_addSetting;
+
+[
+    "acat_main_hideAceFieldRations",
+    "CHECKBOX",
+    [localize "STR_acat_main_Setting_HideAceFieldRations", localize "STR_acat_main_Setting_HideAce_Tooltip"],
+    _category,
+    false,
+    1
+] call CBA_fnc_addSetting;
+
 {
     private _prefix = "acat_main_" + configName _x;
     private _subCategory = [_category, getText (_x >> "name")];
