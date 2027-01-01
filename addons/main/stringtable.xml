@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="ACAT">
+    <Package name="main">
+        <Key ID="STR_acat_main_Attribute_Roles">
+            <English>Arsenal roles</English>
+            <Czech>Role v arzenálu</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Attribute_Roles_Tooltip">
+            <English>Extra roles that decide which ACE Arsenal categories this unit sees, separated by commas. Example: sl, logistics\nMedics, engineers and explosive specialists get their role automatically.</English>
+            <Czech>Další role, podle kterých jednotka vidí kategorie v ACE Arzenálu, oddělené čárkou. Příklad: sl, logistics\nMedik, ženista a pyrotechnik dostanou svou roli automaticky.</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Category">
+            <English>ACE Dynamic Categories</English>
+            <Czech>ACE Dynamické kategorie</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Category_Custom1">
+            <English>Custom 1</English>
+            <Czech>Vlastní 1</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Category_Custom2">
+            <English>Custom 2</English>
+            <Czech>Vlastní 2</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Category_Engineer">
+            <English>Engineer</English>
+            <Czech>Ženista</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Category_Logistics">
+            <English>Logistics</English>
+            <Czech>Logistika</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Category_MedicalInfantry">
+            <English>Medical - Infantry</English>
+            <Czech>Zdravotnictví - pěchota</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Category_MedicalMedic">
+            <English>Medical - Medic</English>
+            <Czech>Zdravotnictví - medik</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Category_SquadLeader">
+            <English>Squad leader</English>
+            <Czech>Velitel družstva</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Setting_Add">
+            <English>Add items</English>
+            <Czech>Přidat předměty</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Setting_Add_Tooltip">
+            <English>Class names separated by commas, or a pasted array. Added to the default items.</English>
+            <Czech>Názvy tříd oddělené čárkou, nebo vložené pole. Přidají se k výchozím předmětům.</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Setting_AutoRoles">
+            <English>Roles from training</English>
+            <Czech>Role podle výcviku</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Setting_AutoRoles_Tooltip">
+            <English>Gives units the roles medic, doctor, engineer and eod based on their ACE or Arma training. When off, only roles from Eden or scripts count.</English>
+            <Czech>Přidělí jednotkám role medic, doctor, engineer a eod podle jejich výcviku v ACE nebo Armě. Po vypnutí platí jen role z Edenu nebo skriptů.</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Setting_CategoryEnabled">
+            <English>Enabled</English>
+            <Czech>Zapnuto</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Setting_CategoryEnabled_Tooltip">
+            <English>When off, the items go back to their usual place and everyone can take them.</English>
+            <Czech>Po vypnutí se předměty vrátí na obvyklé místo a může si je vzít každý.</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Setting_Enabled">
+            <English>Enable categories</English>
+            <Czech>Zapnout kategorie</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Setting_Enabled_Tooltip">
+            <English>Applies the next time an arsenal is opened, like all settings here.</English>
+            <Czech>Projeví se při dalším otevření arzenálu, stejně jako všechna nastavení zde.</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Setting_Name">
+            <English>Name</English>
+            <Czech>Název</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Setting_Name_Tooltip">
+            <English>Empty: default name.</English>
+            <Czech>Prázdné: výchozí název.</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Setting_Remove">
+            <English>Remove items</English>
+            <Czech>Odebrat předměty</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Setting_Remove_Tooltip">
+            <English>Class names of default items that do not belong in this category. Medical items removed from Infantry move to Medic.</English>
+            <Czech>Názvy tříd výchozích předmětů, které do kategorie nepatří. Zdravotnické předměty odebrané pěchotě se přesunou k medikovi.</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Setting_Roles">
+            <English>Roles</English>
+            <Czech>Role</Czech>
+        </Key>
+        <Key ID="STR_acat_main_Setting_Roles_Tooltip">
+            <English>Who sees the category and can take its items, separated by commas. One matching role is enough. Empty: everyone.</English>
+            <Czech>Kdo vidí kategorii a může si brát její předměty, oddělené čárkou. Stačí jedna shodná role. Prázdné: všichni.</Czech>
+        </Key>
+    </Package>
+</Project>
